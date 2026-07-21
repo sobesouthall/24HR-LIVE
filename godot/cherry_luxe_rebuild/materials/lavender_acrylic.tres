@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Cherry Luxe Lavender Acrylic"
+albedo_color = Color(0.45908, 0.315762, 0.658375, 1)
+metallic = 0.0
+roughness = 0.14
+clearcoat_enabled = true
+clearcoat = 0.7
+clearcoat_roughness = 0.11

@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Cherry Luxe Blush Velvet"
+albedo_color = Color(0.693872, 0.238397, 0.376262, 1)
+metallic = 0.0
+roughness = 0.78
+subsurf_scatter_enabled = true
+subsurf_scatter_strength = 0.08

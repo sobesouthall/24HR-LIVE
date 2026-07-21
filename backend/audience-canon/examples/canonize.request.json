@@ -1,0 +1,82 @@
+{
+  "session_id": "session_004",
+  "session_context": {
+    "local_time_bucket": "late_night",
+    "session_duration_minutes": 72,
+    "selected_vibe": "calm",
+    "ending_stats": {
+      "stamina": 18,
+      "hype": 57,
+      "controversy": 12,
+      "viewers": 3274
+    }
+  },
+  "events": [
+    {
+      "event_id": "event_14",
+      "event_type": "interaction_repeated",
+      "timestamp_seconds": 1142,
+      "room_id": "kitchen",
+      "object_id": "refrigerator",
+      "action": "opened",
+      "result": "no_item_taken",
+      "stat_snapshot": {
+        "stamina": 18,
+        "hype": 57,
+        "controversy": 12,
+        "viewers": 3274
+      },
+      "tags": ["repeated_behavior", "low_stamina", "late_night"],
+      "repetition_count": 3,
+      "importance_hint": 0.78
+    },
+    {
+      "event_id": "event_21",
+      "event_type": "interaction_repeated",
+      "timestamp_seconds": 1422,
+      "room_id": "kitchen",
+      "object_id": "refrigerator",
+      "action": "opened",
+      "result": "no_item_taken",
+      "stat_snapshot": {
+        "stamina": 15,
+        "hype": 61,
+        "controversy": 12,
+        "viewers": 3481
+      },
+      "tags": ["repeated_behavior", "low_stamina", "late_night"],
+      "repetition_count": 4,
+      "importance_hint": 0.82
+    }
+  ],
+  "viewer_personas": [
+    {
+      "viewer_id": "moonmilk",
+      "display_name": "moonmilk",
+      "archetype": "supportive_regular",
+      "tone": "warm_dry_humor",
+      "interests": ["cozy_routines", "room_design"],
+      "dislikes": ["reckless_dares"],
+      "chat_frequency": "medium",
+      "boundary_style": "respectful"
+    },
+    {
+      "viewer_id": "cliphunter",
+      "display_name": "cliphunter",
+      "archetype": "clip_archivist",
+      "tone": "quick_observational",
+      "interests": ["recurring_bits", "minigames"],
+      "dislikes": ["forced_drama"],
+      "chat_frequency": "medium",
+      "boundary_style": "playful_respectful"
+    }
+  ],
+  "existing_canon_titles": [],
+  "content_settings": {
+    "profanity": false,
+    "flirting": false,
+    "conflict_level": "low",
+    "horror": "off"
+  }
+}
+

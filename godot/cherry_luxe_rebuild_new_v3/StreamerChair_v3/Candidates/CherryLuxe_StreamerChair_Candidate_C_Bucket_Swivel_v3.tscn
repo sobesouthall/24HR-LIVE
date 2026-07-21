@@ -1,0 +1,34 @@
+[gd_scene load_steps=8 format=3]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/_source_geometry/bucket_swivel_v3.glb" id="1_geometry"]
+[ext_resource type="Script" path="res://cherry_luxe_rebuild_new_v3/_shared/scripts/restyle_geometry.gd" id="2_script"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild_new_v3/_shared/materials/boucle_cream_v3.tres" id="3_mat"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild_new_v3/_shared/materials/velvet_lavender_v3.tres" id="4_mat"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild_new_v3/_shared/materials/velvet_blush_v3.tres" id="5_mat"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild_new_v3/_shared/materials/champagne_gold_v3.tres" id="6_mat"]
+[sub_resource type="BoxShape3D" id="CollisionShape"]
+size = Vector3(0.8429, 1.05, 0.7939)
+[node name="CherryLuxe_StreamerChair_Candidate_C_Bucket_Swivel_v3" type="Node3D"]
+script = ExtResource("2_script")
+item_type = "Streamer Chair"
+source_basis = "Bucket Chair Furniture — clean shell plus two-piece pedestal"
+normalized_size = Vector3(0.8429, 1.05, 0.7939)
+selected_variant = false
+texel_density_px_per_m = 512
+primary_material = ExtResource("3_mat")
+secondary_material = ExtResource("4_mat")
+accent_material = ExtResource("5_mat")
+metal_material = ExtResource("6_mat")
+secondary_patterns = PackedStringArray()
+accent_patterns = PackedStringArray()
+metal_patterns = PackedStringArray("cylinder")
+emissive_patterns = PackedStringArray()
+glass_patterns = PackedStringArray()
+[node name="Visuals" parent="." instance=ExtResource("1_geometry")]
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 3.141592653589793, 0)
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+[node name="Shape" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.525, 0)
+shape = SubResource("CollisionShape")

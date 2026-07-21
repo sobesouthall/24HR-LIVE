@@ -1,0 +1,367 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/details/workstation/Monitor.tscn" id="1_monitor"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/details/workstation/Keyboard.tscn" id="2_keyboard"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/details/Phone/Phone.tscn" id="3_phone"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/home accents/Headphones low poly/Headphones low poly.tscn" id="4_headset"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/cream_lacquer.tres" id="5_cream"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/hero_champagne_gold.tres" id="6_gold"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/tech_plastic.tres" id="7_tech"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/lavender_acrylic.tres" id="8_lav"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/cherry_lacquer.tres" id="9_cherry"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/led_pink.tres" id="10_led"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/hero_cup_ring.tres" id="11_ring"]
+[ext_resource type="Script" path="res://cherry_luxe_rebuild/hero/rounded_box.gd" id="12_round"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/reference_dark_wood.tres" id="13_wood"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/warm_lamp_emission.tres" id="14_warm"]
+
+[sub_resource type="BoxMesh" id="Desktop"]
+size = Vector3(1.76, 0.065, 0.64)
+material = ExtResource("5_cream")
+
+[sub_resource type="BoxMesh" id="Leg"]
+size = Vector3(0.045, 0.71, 0.045)
+material = ExtResource("6_gold")
+
+[sub_resource type="BoxMesh" id="DeskEdge"]
+size = Vector3(1.76, 0.055, 0.045)
+material = ExtResource("9_cherry")
+
+[sub_resource type="BoxMesh" id="MonitorRiser"]
+size = Vector3(0.92, 0.045, 0.2)
+material = ExtResource("8_lav")
+
+[sub_resource type="BoxMesh" id="RiserLeg"]
+size = Vector3(0.035, 0.09, 0.16)
+material = ExtResource("6_gold")
+
+[sub_resource type="BoxMesh" id="MousePad"]
+size = Vector3(0.62, 0.012, 0.27)
+material = ExtResource("7_tech")
+
+[sub_resource type="SphereMesh" id="Mouse"]
+radius = 0.045
+height = 0.09
+radial_segments = 18
+rings = 8
+material = ExtResource("8_lav")
+
+[sub_resource type="BoxMesh" id="PhoneStand"]
+size = Vector3(0.1, 0.12, 0.025)
+material = ExtResource("6_gold")
+
+[sub_resource type="BoxMesh" id="CableTray"]
+size = Vector3(0.62, 0.08, 0.12)
+material = ExtResource("7_tech")
+
+[sub_resource type="BoxMesh" id="PowerStrip"]
+size = Vector3(0.3, 0.045, 0.07)
+material = ExtResource("5_cream")
+
+[sub_resource type="BoxMesh" id="Notebook"]
+size = Vector3(0.18, 0.025, 0.13)
+material = ExtResource("9_cherry")
+
+[sub_resource type="BoxMesh" id="Drawer"]
+size = Vector3(0.42, 0.095, 0.38)
+material = ExtResource("9_cherry")
+
+[sub_resource type="BoxMesh" id="Tower"]
+size = Vector3(0.25, 0.44, 0.38)
+material = ExtResource("7_tech")
+
+[sub_resource type="BoxMesh" id="TowerGlass"]
+size = Vector3(0.008, 0.37, 0.31)
+material = ExtResource("8_lav")
+
+[sub_resource type="CylinderMesh" id="Speaker"]
+top_radius = 0.055
+bottom_radius = 0.065
+height = 0.19
+radial_segments = 18
+material = ExtResource("7_tech")
+
+[sub_resource type="CylinderMesh" id="Boom"]
+top_radius = 0.009
+bottom_radius = 0.009
+height = 0.46
+radial_segments = 10
+material = ExtResource("6_gold")
+
+[sub_resource type="CapsuleMesh" id="Microphone"]
+radius = 0.036
+height = 0.15
+radial_segments = 16
+rings = 6
+material = ExtResource("7_tech")
+
+[sub_resource type="BoxMesh" id="StreamDeck"]
+size = Vector3(0.14, 0.025, 0.09)
+material = ExtResource("8_lav")
+
+[sub_resource type="BoxMesh" id="Camera"]
+size = Vector3(0.075, 0.05, 0.04)
+material = ExtResource("7_tech")
+
+[sub_resource type="CylinderMesh" id="Cable"]
+top_radius = 0.0045
+bottom_radius = 0.0045
+height = 0.3
+radial_segments = 8
+material = ExtResource("9_cherry")
+
+[sub_resource type="TorusMesh" id="CableClip"]
+inner_radius = 0.012
+outer_radius = 0.017
+rings = 12
+ring_segments = 6
+material = ExtResource("6_gold")
+
+[sub_resource type="PlaneMesh" id="CupRing"]
+size = Vector2(0.15, 0.15)
+material = ExtResource("11_ring")
+
+[sub_resource type="TorusMesh" id="RingLight"]
+inner_radius = 0.115
+outer_radius = 0.135
+rings = 32
+ring_segments = 10
+material = ExtResource("14_warm")
+
+[sub_resource type="TorusMesh" id="PCFan"]
+inner_radius = 0.038
+outer_radius = 0.052
+rings = 20
+ring_segments = 8
+material = ExtResource("10_led")
+
+[sub_resource type="BoxShape3D" id="TopCol"]
+size = Vector3(1.76, 0.065, 0.64)
+
+[sub_resource type="BoxShape3D" id="LegCol"]
+size = Vector3(0.045, 0.71, 0.045)
+
+[node name="HeroStreamerDesk" type="Node3D"]
+
+[node name="Desktop" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.74, 0)
+script = ExtResource("12_round")
+box_size = Vector3(1.76, 0.065, 0.64)
+corner_radius = 0.024
+material_override = ExtResource("13_wood")
+
+[node name="CherryFrontEdge" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.725, -0.332)
+mesh = SubResource("DeskEdge")
+
+[node name="LegFL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.72, 0.355, -0.24)
+mesh = SubResource("Leg")
+
+[node name="LegFR" type="MeshInstance3D" parent="."]
+position = Vector3(0.72, 0.355, -0.24)
+mesh = SubResource("Leg")
+
+[node name="LegBL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.72, 0.355, 0.24)
+mesh = SubResource("Leg")
+
+[node name="LegBR" type="MeshInstance3D" parent="."]
+position = Vector3(0.72, 0.355, 0.24)
+mesh = SubResource("Leg")
+
+[node name="CherryDrawer" type="MeshInstance3D" parent="."]
+position = Vector3(-0.46, 0.65, 0.02)
+script = ExtResource("12_round")
+box_size = Vector3(0.42, 0.095, 0.38)
+corner_radius = 0.018
+material_override = ExtResource("9_cherry")
+
+[node name="MonitorPrimary" parent="." instance=ExtResource("1_monitor")]
+position = Vector3(0.18, 0.91, 0.11)
+scale = Vector3(0.94, 0.94, 0.94)
+
+[node name="MonitorSecondary" parent="." instance=ExtResource("1_monitor")]
+position = Vector3(-0.38, 0.91, 0.12)
+rotation = Vector3(0, -0.13, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="MonitorRiser" type="MeshInstance3D" parent="."]
+position = Vector3(-0.05, 0.81, 0.11)
+mesh = SubResource("MonitorRiser")
+
+[node name="RiserLegL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.43, 0.775, 0.11)
+mesh = SubResource("RiserLeg")
+
+[node name="RiserLegR" type="MeshInstance3D" parent="."]
+position = Vector3(0.33, 0.775, 0.11)
+mesh = SubResource("RiserLeg")
+
+[node name="Keyboard" parent="." instance=ExtResource("2_keyboard")]
+position = Vector3(0.04, 0.775, -0.18)
+
+[node name="Phone" parent="." instance=ExtResource("3_phone")]
+position = Vector3(0.63, 0.87, -0.08)
+rotation = Vector3(-0.18, -0.2, 0)
+
+[node name="PhoneStand" type="MeshInstance3D" parent="."]
+position = Vector3(0.63, 0.82, -0.04)
+rotation = Vector3(-0.22, -0.2, 0)
+mesh = SubResource("PhoneStand")
+
+[node name="DeskNotebook" type="MeshInstance3D" parent="."]
+position = Vector3(-0.44, 0.784, -0.17)
+rotation = Vector3(0, 0.12, 0)
+mesh = SubResource("Notebook")
+
+[node name="Headphones" parent="." instance=ExtResource("4_headset")]
+position = Vector3(-0.57, 0.775, -0.06)
+rotation = Vector3(0, 0.28, 0)
+
+[node name="PCTower" type="MeshInstance3D" parent="."]
+position = Vector3(-0.72, 0.995, 0.08)
+mesh = SubResource("Tower")
+
+[node name="PCTowerGlass" type="MeshInstance3D" parent="."]
+position = Vector3(-0.591, 0.995, 0.08)
+mesh = SubResource("TowerGlass")
+
+[node name="PCFanTop" type="MeshInstance3D" parent="."]
+position = Vector3(-0.582, 1.11, 0.08)
+rotation = Vector3(0, 1.5708, 0)
+mesh = SubResource("PCFan")
+
+[node name="PCFanMiddle" type="MeshInstance3D" parent="."]
+position = Vector3(-0.582, 0.995, 0.08)
+rotation = Vector3(0, 1.5708, 0)
+mesh = SubResource("PCFan")
+
+[node name="PCFanBottom" type="MeshInstance3D" parent="."]
+position = Vector3(-0.582, 0.88, 0.08)
+rotation = Vector3(0, 1.5708, 0)
+mesh = SubResource("PCFan")
+
+[node name="SpeakerL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.62, 0.86, -0.08)
+mesh = SubResource("Speaker")
+
+[node name="SpeakerR" type="MeshInstance3D" parent="."]
+position = Vector3(0.64, 0.86, 0.02)
+mesh = SubResource("Speaker")
+
+[node name="MousePad" type="MeshInstance3D" parent="."]
+position = Vector3(0.24, 0.777, -0.18)
+mesh = SubResource("MousePad")
+
+[node name="Mouse" type="MeshInstance3D" parent="."]
+position = Vector3(0.47, 0.808, -0.2)
+scale = Vector3(0.72, 0.45, 1)
+mesh = SubResource("Mouse")
+
+[node name="BoomArmA" type="MeshInstance3D" parent="."]
+position = Vector3(0.74, 1.04, 0.03)
+rotation = Vector3(0, 0, -0.78)
+mesh = SubResource("Boom")
+
+[node name="BoomArmB" type="MeshInstance3D" parent="."]
+position = Vector3(0.57, 1.28, 0.03)
+rotation = Vector3(0, 0, 0.58)
+scale = Vector3(1, 0.72, 1)
+mesh = SubResource("Boom")
+
+[node name="Microphone" type="MeshInstance3D" parent="."]
+position = Vector3(0.46, 1.13, -0.06)
+rotation = Vector3(0.25, 0, 0.28)
+mesh = SubResource("Microphone")
+
+[node name="StreamDeck" type="MeshInstance3D" parent="."]
+position = Vector3(-0.2, 0.785, -0.19)
+rotation = Vector3(0, 0.12, 0)
+mesh = SubResource("StreamDeck")
+
+[node name="RingLight" type="MeshInstance3D" parent="."]
+position = Vector3(-0.57, 1.32, 0.02)
+mesh = SubResource("RingLight")
+
+[node name="RingLightPost" type="MeshInstance3D" parent="."]
+position = Vector3(-0.57, 1.03, 0.02)
+scale = Vector3(0.72, 0.95, 0.72)
+mesh = SubResource("Boom")
+
+[node name="RingLightGlow" type="OmniLight3D" parent="."]
+position = Vector3(-0.57, 1.32, -0.08)
+light_color = Color(1, 0.48, 0.61, 1)
+light_energy = 0.16
+omni_range = 1.25
+
+[node name="WebCamera" type="MeshInstance3D" parent="."]
+position = Vector3(0.18, 1.45, 0.075)
+mesh = SubResource("Camera")
+
+[node name="PinkUnderGlow" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.698, 0.02)
+scale = Vector3(0.94, 0.18, 0.88)
+mesh = SubResource("Desktop")
+material_override = ExtResource("10_led")
+
+[node name="CableA" type="MeshInstance3D" parent="."]
+position = Vector3(0.17, 0.57, 0.22)
+rotation = Vector3(0.15, 0, 0.08)
+mesh = SubResource("Cable")
+
+[node name="CableB" type="MeshInstance3D" parent="."]
+position = Vector3(0.2, 0.31, 0.2)
+rotation = Vector3(-0.1, 0, -0.22)
+mesh = SubResource("Cable")
+
+[node name="CableC" type="MeshInstance3D" parent="."]
+position = Vector3(0.28, 0.105, 0.13)
+rotation = Vector3(0, 0, 1.1)
+mesh = SubResource("Cable")
+
+[node name="CableClipA" type="MeshInstance3D" parent="."]
+position = Vector3(0.16, 0.49, 0.22)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CableClip")
+
+[node name="CableClipB" type="MeshInstance3D" parent="."]
+position = Vector3(0.24, 0.17, 0.18)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("CableClip")
+
+[node name="UnderDeskCableTray" type="MeshInstance3D" parent="."]
+position = Vector3(0.18, 0.61, 0.23)
+mesh = SubResource("CableTray")
+
+[node name="MountedPowerStrip" type="MeshInstance3D" parent="."]
+position = Vector3(0.18, 0.61, 0.165)
+mesh = SubResource("PowerStrip")
+
+[node name="CupRingWear" type="MeshInstance3D" parent="."]
+position = Vector3(0.67, 0.775, 0.12)
+mesh = SubResource("CupRing")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="Top" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.74, 0)
+shape = SubResource("TopCol")
+
+[node name="LegFL" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.72, 0.355, -0.24)
+shape = SubResource("LegCol")
+
+[node name="LegFR" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.72, 0.355, -0.24)
+shape = SubResource("LegCol")
+
+[node name="LegBL" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.72, 0.355, 0.24)
+shape = SubResource("LegCol")
+
+[node name="LegBR" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.72, 0.355, 0.24)
+shape = SubResource("LegCol")

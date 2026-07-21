@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_shared/scripts/cherry_luxe_furniture.gd" id="1_builder"]
+
+[node name="CherryLuxe_TV_Stand_v2_A_Cream_Media_Console" type="Node3D"]
+script = ExtResource("1_builder")
+item_type = "tv_stand"
+variant = 1
+source_basis = "DSFurniturePack01 TV Stand FBX and prepared material folders"
+normalized_size = Vector3(1.68, 0.7, 0.46)
+selected_variant = true
+texel_density_px_per_m = 512

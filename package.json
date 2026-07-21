@@ -1,0 +1,5 @@
+{
+  "name":"24hr-live-highlight-reel","private":true,"type":"module",
+  "scripts":{"studio":"remotion studio","render":"remotion render 24hrLiveHighlightReel video/24HR_LIVE_Highlight_Reel.mp4 --codec=h264 --crf=18 --audio-bitrate=192k"},
+  "dependencies":{"@remotion/cli":"latest","@remotion/media":"latest","react":"latest","react-dom":"latest","remotion":"latest"}
+}

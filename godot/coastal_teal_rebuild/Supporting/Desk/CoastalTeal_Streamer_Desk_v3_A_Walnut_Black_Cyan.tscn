@@ -1,0 +1,39 @@
+[gd_scene load_steps=9 format=3]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/_source_geometry/desk_artek_97.glb" id="1_geometry"]
+[ext_resource type="Script" path="res://coastal_teal_rebuild/_shared/scripts/restyle_geometry.gd" id="2_script"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/blackened_metal.tres" id="3_mat"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/walnut_wood.tres" id="4_mat"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/ocean_teal_matte.tres" id="5_mat"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/blackened_metal.tres" id="6_mat"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/neon_cyan_emissive.tres" id="7_mat"]
+[sub_resource type="BoxShape3D" id="CollisionShape"]
+size = Vector3(1.65, 0.75, 0.75)
+[node name="CoastalTeal_Streamer_Desk_v3_A_Walnut_Black_Cyan" type="Node3D"]
+script = ExtResource("2_script")
+item_type = "Streamer Desk"
+source_basis = "HDRP Furniture Pack Artek Table 97 — separate top and frame"
+normalized_size = Vector3(1.65, 0.74976, 0.7480079999999999)
+selected_variant = true
+texel_density_px_per_m = 512
+primary_material = ExtResource("3_mat")
+secondary_material = ExtResource("4_mat")
+accent_material = ExtResource("5_mat")
+metal_material = ExtResource("6_mat")
+emissive_material = ExtResource("7_mat")
+secondary_patterns = PackedStringArray("top")
+accent_patterns = PackedStringArray()
+metal_patterns = PackedStringArray("frame")
+emissive_patterns = PackedStringArray()
+glass_patterns = PackedStringArray()
+add_top_overlay = true
+top_overlay_size = Vector3(1.58, 0.028, 0.72)
+add_led_strip = true
+[node name="Visuals" parent="." instance=ExtResource("1_geometry")]
+scale = Vector3(1, 0.852, 0.72)
+rotation = Vector3(0, 0, 0)
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+[node name="Shape" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.375, 0)
+shape = SubResource("CollisionShape")

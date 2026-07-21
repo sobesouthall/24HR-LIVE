@@ -1,0 +1,26 @@
+CHERRY LUXE REBUILD NEW V3 — FINAL VALIDATION
+
+Status: PASS
+Godot runtime validation: 120 resources loaded; 50 scenes instantiated.
+Verified: resource loading, scene instantiation, normalized pivots/orientation, simplified collisions, and material overrides.
+
+AUDIT / DELIVERABLE COUNTS
+Archives processed: 42
+Files extracted: 1,610
+Portable mesh files audited: 1,341
+Texture files audited: 1,151
+Normalized geometry exports: 20
+Reusable Godot materials: 31
+Rebuilt furniture/prop scenes: 50
+Review screenshots: 18
+
+REPORT EVIDENCE
+_review/audit/v3_seating_audit.md
+_review/audit/v3_seating_candidates.csv
+_review/audit/v3_support_audit.md
+_review/audit/v3_support_candidates.csv
+_review/audit/v3_texture_material_audit.md
+_review/audit/v3_texture_candidates.csv
+_review/audit/_archive_extraction_summary.csv
+_review/SOURCE_INVENTORY_SUMMARY.csv
+_review/screenshots/01_couch_geometry_neutral.png through 18_hero_fit_mini_room_luxe.png

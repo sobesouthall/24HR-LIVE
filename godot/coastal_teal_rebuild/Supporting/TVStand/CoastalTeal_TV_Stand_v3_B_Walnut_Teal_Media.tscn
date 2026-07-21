@@ -1,0 +1,39 @@
+[gd_scene load_steps=9 format=3]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/_source_geometry/tv_stand_v3.glb" id="1_geometry"]
+[ext_resource type="Script" path="res://coastal_teal_rebuild/_shared/scripts/restyle_geometry.gd" id="2_script"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/walnut_wood.tres" id="3_mat"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/driftwood_wood.tres" id="4_mat"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/midnight_navy_matte.tres" id="5_mat"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/blackened_metal.tres" id="6_mat"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/low_intensity_teal_led.tres" id="7_mat"]
+[sub_resource type="BoxShape3D" id="CollisionShape"]
+size = Vector3(1.45, 0.5239, 0.5266)
+[node name="CoastalTeal_TV_Stand_v3_B_Walnut_Teal_Media" type="Node3D"]
+script = ExtResource("2_script")
+item_type = "TV Stand"
+source_basis = "Living Room Game Assets TV stand — 3 material slots"
+normalized_size = Vector3(1.45, 0.5239, 0.5266)
+selected_variant = false
+texel_density_px_per_m = 512
+primary_material = ExtResource("3_mat")
+secondary_material = ExtResource("4_mat")
+accent_material = ExtResource("5_mat")
+metal_material = ExtResource("6_mat")
+emissive_material = ExtResource("7_mat")
+secondary_patterns = PackedStringArray("material.001", "surface_1")
+accent_patterns = PackedStringArray("material.002", "surface_2")
+metal_patterns = PackedStringArray()
+emissive_patterns = PackedStringArray()
+glass_patterns = PackedStringArray()
+add_top_overlay = true
+top_overlay_size = Vector3(1.46, 0.025, 0.53)
+add_led_strip = true
+[node name="Visuals" parent="." instance=ExtResource("1_geometry")]
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+[node name="Shape" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.26195, 0)
+shape = SubResource("CollisionShape")

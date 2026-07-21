@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild/textures and lighting/supplemental/Fabric060_1K-PNG_NormalGL.png" id="1_n"]
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild/textures and lighting/supplemental/Fabric060_1K-PNG_Roughness.png" id="2_r"]
+
+[resource]
+resource_name = "Hero Blush Velvet Compatibility"
+albedo_color = Color(0.73, 0.25, 0.39, 1)
+roughness = 0.74
+roughness_texture = ExtResource("2_r")
+normal_enabled = true
+normal_scale = 0.38
+normal_texture = ExtResource("1_n")
+uv1_scale = Vector3(4, 4, 4)
+texture_filter = 5

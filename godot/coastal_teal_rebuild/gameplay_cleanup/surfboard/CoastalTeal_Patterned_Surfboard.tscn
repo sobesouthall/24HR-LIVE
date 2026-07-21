@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="ArrayMesh" path="res://coastal_teal_rebuild/gameplay_cleanup/surfboard/coastal_teal_surfboard.obj" id="1_board"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/gameplay_cleanup/surfboard/coastal_teal_surfboard_material.tres" id="2_board_material"]
+
+[sub_resource type="StandardMaterial3D" id="BlackenedMetalMaterial"]
+albedo_color = Color(0.027, 0.041, 0.052, 1)
+metallic = 0.72
+roughness = 0.31
+
+[sub_resource type="CylinderMesh" id="LeashPlugMesh"]
+material = SubResource("BlackenedMetalMaterial")
+top_radius = 0.023
+bottom_radius = 0.023
+height = 0.006
+radial_segments = 20
+
+[sub_resource type="BoxMesh" id="UpperBracketMesh"]
+material = SubResource("BlackenedMetalMaterial")
+size = Vector3(0.18, 0.052, 0.04)
+
+[sub_resource type="BoxMesh" id="LowerBracketMesh"]
+material = SubResource("BlackenedMetalMaterial")
+size = Vector3(0.16, 0.052, 0.04)
+
+[node name="CoastalTeal_Patterned_Surfboard" type="Node3D"]
+metadata/source_asset = "Original low-poly mesh authored for 24HR LIVE"
+metadata/pattern_source = "Kenney Pattern Pack 1.1 / pattern_30.png"
+metadata/license = "Mesh: project original; pattern: Creative Commons Zero (CC0)"
+metadata/local_dimensions_m = Vector3(0.54, 2.08, 0.052)
+metadata/recommended_mount = "West personal wall: position (-5.84, 1.22, -1.85), rotation Y 90 degrees"
+metadata/collision = "None; decorative wall mount preserves player circulation"
+
+[node name="Board" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_board")
+material_override = ExtResource("2_board_material")
+
+[node name="LeashPlug" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.835, 0.031)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("LeashPlugMesh")
+
+[node name="UpperWallBracket" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.64, -0.047)
+mesh = SubResource("UpperBracketMesh")
+
+[node name="LowerWallBracket" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.63, -0.047)
+mesh = SubResource("LowerBracketMesh")

@@ -1,0 +1,61 @@
+[
+  {
+    "filename": "pairing_a_spiced_rum_inter_grandstander.png",
+    "title": "PAIRING A - Spiced Rum Supernova / Inter / Grandstander 650",
+    "display_path": "assets/third_party/fonts/Sci-Fi (158)/SpicedRumSupernova.ttf",
+    "ui_path": "assets/third_party/gui, icons, and buttons/audacious-assets-glassmorphism-project-files/GlassmorphimAllFiles/Assets/Fonts/GoogleFonts/Normal/Inter-VariableFont_opsz,wght.ttf",
+    "ui_axes": [18, 500],
+    "accent_path": "assets/third_party/gui, icons, and buttons/audacious-assets-glassmorphism-project-files/GlassmorphimAllFiles/Assets/Fonts/GoogleFonts/Normal/Grandstander-VariableFont_wght.ttf",
+    "accent_axes": [650]
+  },
+  {
+    "filename": "pairing_a_outline_wordmark_variant.png",
+    "title": "PAIRING A VARIANT - Hollow outline construction test",
+    "display_path": "assets/third_party/fonts/Sci-Fi (158)/SpicedRumSupernova.ttf",
+    "ui_path": "assets/third_party/gui, icons, and buttons/audacious-assets-glassmorphism-project-files/GlassmorphimAllFiles/Assets/Fonts/GoogleFonts/Normal/Inter-VariableFont_opsz,wght.ttf",
+    "ui_axes": [18, 500],
+    "accent_path": "assets/third_party/gui, icons, and buttons/audacious-assets-glassmorphism-project-files/GlassmorphimAllFiles/Assets/Fonts/GoogleFonts/Normal/Grandstander-VariableFont_wght.ttf",
+    "accent_axes": [650],
+    "hollow_logo": true
+  },
+  {
+    "filename": "pairing_b_gnaw_hard_roboto_flex_juliett.png",
+    "title": "PAIRING B - Gnaw Hard Italic / Roboto Flex / Juliett Bold Italic",
+    "display_path": "assets/third_party/fonts/Sci-Fi (158)/Gnaw Hard Italic.otf",
+    "ui_path": "assets/third_party/gui, icons, and buttons/audacious-assets-glassmorphism-project-files/GlassmorphimAllFiles/Assets/Fonts/GoogleFonts/Normal/RobotoFlex-VariableFont_GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,opsz,slnt,wdth,wght.ttf",
+    "accent_path": "assets/third_party/fonts/Juliett_Font_0_7/TrueType (.ttf)/Juliett-BoldItalic.ttf"
+  },
+  {
+    "filename": "pairing_c_barking_stars_montserrat_tilt_neon.png",
+    "title": "PAIRING C - Barking at Stars / Montserrat 500 / Tilt Neon",
+    "display_path": "assets/third_party/fonts/Square (207)/Barking at Stars.otf",
+    "ui_path": "assets/third_party/gui, icons, and buttons/audacious-assets-glassmorphism-project-files/GlassmorphimAllFiles/Assets/Fonts/GoogleFonts/Normal/Montserrat-VariableFont_wght.ttf",
+    "ui_axes": [500],
+    "accent_path": "assets/third_party/gui, icons, and buttons/audacious-assets-glassmorphism-project-files/GlassmorphimAllFiles/Assets/Fonts/GoogleFonts/Normal/TiltNeon-Regular-VariableFont_XROT,YROT.ttf"
+  },
+  {
+    "filename": "display_test_venite_inter_juliett.png",
+    "title": "DISPLAY TEST - Venite Adoremus / Inter / Juliett Bold Italic",
+    "display_path": "assets/third_party/fonts/Sci-Fi (158)/Venite Adoremus.otf",
+    "ui_path": "assets/third_party/gui, icons, and buttons/audacious-assets-glassmorphism-project-files/GlassmorphimAllFiles/Assets/Fonts/GoogleFonts/Normal/Inter-VariableFont_opsz,wght.ttf",
+    "ui_axes": [18, 500],
+    "accent_path": "assets/third_party/fonts/Juliett_Font_0_7/TrueType (.ttf)/Juliett-BoldItalic.ttf"
+  },
+  {
+    "filename": "display_test_vermin_slant_inter_grandstander.png",
+    "title": "DISPLAY TEST - Vermin Vibes Slant / Inter / Grandstander 650",
+    "display_path": "assets/third_party/fonts/Square (207)/Vermin Vibes Slant.ttf",
+    "ui_path": "assets/third_party/gui, icons, and buttons/audacious-assets-glassmorphism-project-files/GlassmorphimAllFiles/Assets/Fonts/GoogleFonts/Normal/Inter-VariableFont_opsz,wght.ttf",
+    "ui_axes": [18, 500],
+    "accent_path": "assets/third_party/gui, icons, and buttons/audacious-assets-glassmorphism-project-files/GlassmorphimAllFiles/Assets/Fonts/GoogleFonts/Normal/Grandstander-VariableFont_wght.ttf",
+    "accent_axes": [650]
+  },
+  {
+    "filename": "display_test_sheeping_cats_inter_juliett.png",
+    "title": "DISPLAY TEST - Sheeping Cats / Inter / Juliett Bold Italic",
+    "display_path": "assets/third_party/fonts/Square (207)/Sheeping Cats.otf",
+    "ui_path": "assets/third_party/gui, icons, and buttons/audacious-assets-glassmorphism-project-files/GlassmorphimAllFiles/Assets/Fonts/GoogleFonts/Normal/Inter-VariableFont_opsz,wght.ttf",
+    "ui_axes": [18, 500],
+    "accent_path": "assets/third_party/fonts/Juliett_Font_0_7/TrueType (.ttf)/Juliett-BoldItalic.ttf"
+  }
+]

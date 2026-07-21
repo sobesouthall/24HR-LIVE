@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_new_v3/_shared/textures/fabric082a_color.png" id="albedo_tex"]
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_new_v3/_shared/textures/fabric082a_roughness.png" id="rough_tex"]
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_new_v3/_shared/textures/fabric082a_normal.png" id="normal_tex"]
+
+[resource]
+resource_name = "Cherry Luxe v3 Blush Satin"
+albedo_color = Color(0.940000, 0.660000, 0.740000, 1.000000)
+albedo_texture = ExtResource("albedo_tex")
+metallic = 0
+roughness = 0.4
+roughness_texture = ExtResource("rough_tex")
+normal_enabled = true
+normal_scale = 0.14
+normal_texture = ExtResource("normal_tex")
+clearcoat_enabled = true
+clearcoat = 0.17
+clearcoat_roughness = 0.29
+uv1_scale = Vector3(5.6, 5.6, 5.6)
+uv1_triplanar = true
+texture_filter = 5

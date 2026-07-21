@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_shared/textures/metal_roughness.png" id="1_roughnessTexture"]
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_shared/textures/metal_normal.png" id="2_normalTexture"]
+
+[resource]
+resource_name = "Cherry Luxe v2 Champagne Gold"
+albedo_color = Color(0.700000, 0.480000, 0.220000, 1.000000)
+metallic = 0.86
+roughness = 0.22
+roughness_texture = ExtResource("1_roughnessTexture")
+normal_enabled = true
+normal_scale = 0.1
+normal_texture = ExtResource("2_normalTexture")
+uv1_scale = Vector3(4, 4, 4)
+uv1_triplanar = true
+texture_filter = 5

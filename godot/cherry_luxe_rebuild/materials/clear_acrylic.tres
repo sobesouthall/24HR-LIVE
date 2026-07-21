@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Cherry Luxe Clear Acrylic"
+transparency = 1
+albedo_color = Color(0.68, 0.46, 0.72, 0.16)
+metallic = 0.08
+roughness = 0.09
+clearcoat_enabled = true
+clearcoat = 0.82
+clearcoat_roughness = 0.08
+cull_mode = 2

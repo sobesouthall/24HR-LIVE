@@ -1,0 +1,9 @@
+Interface Sounds 1.0 by Kenney (www.kenney.nl)
+Licensed Creative Commons Zero (CC0 1.0 Universal).
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Included for cinematic recording cues:
+- ui_click.ogg (click_003.ogg)
+- interaction_click.ogg (click_002.ogg)
+- mod_alert.ogg (bong_001.ogg)
+- chaos_glitch.ogg (glitch_001.ogg)

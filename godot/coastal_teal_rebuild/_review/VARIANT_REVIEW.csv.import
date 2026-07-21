@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dj4ng7mi7tlp6"
+
+[deps]
+
+files=["res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Asset and model chosen.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Godot scene.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Variant.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Decision.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Textures and materials tested.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Mesh objects.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Polygons after prep.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Normalized W × H × D.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Why selected and comparison outcome.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Coastal Teal target.translation"]
+
+source_file="res://coastal_teal_rebuild/_review/VARIANT_REVIEW.csv"
+dest_files=["res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Asset and model chosen.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Godot scene.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Variant.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Decision.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Textures and materials tested.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Mesh objects.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Polygons after prep.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Normalized W × H × D.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Why selected and comparison outcome.translation", "res://coastal_teal_rebuild/_review/VARIANT_REVIEW.Coastal Teal target.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

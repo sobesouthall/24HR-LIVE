@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Decor/SourceModels/fruits_salad.glb" id="1_fruit"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Decor/SourceModels/potato_chips_pack.glb" id="2_chips"]
+
+[node name="KitchenIslandSnackCluster" type="Node3D"]
+metadata/source_license = "CC0 / KloWorks"
+metadata/prop_count = 2
+
+[node name="FruitBowl" parent="." instance=ExtResource("1_fruit")]
+position = Vector3(0.05, 0, 0)
+rotation = Vector3(0, -0.261799, 0)
+
+[node name="SnackPack" parent="." instance=ExtResource("2_chips")]
+position = Vector3(-0.22, 0, 0.04)
+rotation = Vector3(0, 0.349066, -0.0872665)

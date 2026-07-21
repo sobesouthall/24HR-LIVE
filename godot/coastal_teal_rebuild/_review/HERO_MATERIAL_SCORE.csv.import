@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bxi6mwf0w1dpq"
+
+[deps]
+
+files=["res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Material type fit (0–5).translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Coastal Teal color fit (0–5).translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Surface and roughness fit (0–5).translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Texture quality (0–5).translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Style compatibility (0–5).translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Godot readiness (0–5).translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Total of 30.translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Decision.translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Review note.translation"]
+
+source_file="res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.csv"
+dest_files=["res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Material type fit (0–5).translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Coastal Teal color fit (0–5).translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Surface and roughness fit (0–5).translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Texture quality (0–5).translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Style compatibility (0–5).translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Godot readiness (0–5).translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Total of 30.translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Decision.translation", "res://coastal_teal_rebuild/_review/HERO_MATERIAL_SCORE.Review note.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

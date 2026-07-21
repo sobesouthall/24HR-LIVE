@@ -1,0 +1,64 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/lounge_anchor/live_sign/CoastalTeal_LIVE_Outlined.tscn" id="1_sign"]
+
+[sub_resource type="Environment" id="DayEnvironment"]
+background_mode = 1
+background_color = Color(0.13, 0.18, 0.20, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.72, 0.82, 0.84, 1)
+ambient_light_energy = 0.78
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="WallMaterial"]
+albedo_color = Color(0.043, 0.075, 0.105, 1)
+roughness = 0.91
+
+[sub_resource type="BoxMesh" id="WallMesh"]
+size = Vector3(5.8, 3.3, 0.16)
+material = SubResource("WallMaterial")
+
+[sub_resource type="StandardMaterial3D" id="FloorMaterial"]
+albedo_color = Color(0.24, 0.19, 0.15, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+size = Vector3(5.8, 0.10, 3.0)
+material = SubResource("FloorMaterial")
+
+[node name="CoastalTeal_LIVE_DayReview" type="Node3D"]
+metadata/test = "Daytime / emission-disabled silhouette and spacing review"
+metadata/camera_transform = "position (0, 0.18, 4.35), rotation (0, 0, 0), FOV 40"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("DayEnvironment")
+
+[node name="Wall" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.12, -0.17)
+mesh = SubResource("WallMesh")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -1.51, 1.15)
+mesh = SubResource("FloorMesh")
+
+[node name="OutlinedLiveUnlit" parent="." instance=ExtResource("1_sign")]
+position = Vector3(0, 0.18, 0)
+illuminated = false
+
+[node name="DayKey" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.48, -0.62, 0)
+light_color = Color(0.88, 0.95, 1, 1)
+light_energy = 1.0
+shadow_enabled = true
+shadow_opacity = 0.32
+
+[node name="WarmRoomFill" type="OmniLight3D" parent="."]
+position = Vector3(-2.2, 1.7, 2.0)
+light_color = Color(1, 0.76, 0.58, 1)
+light_energy = 0.46
+omni_range = 6.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 0.18, 4.35)
+current = true
+fov = 40.0

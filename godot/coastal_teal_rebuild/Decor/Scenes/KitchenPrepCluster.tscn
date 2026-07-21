@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Decor/SourceModels/bottle_water_b.glb" id="1_bottle"]
+[ext_resource type="ArrayMesh" path="res://coastal_teal_rebuild/Decor/SourceModels/cup_of_coffee.obj" id="2_cup"]
+
+[node name="KitchenPrepCluster" type="Node3D"]
+metadata/source_license = "CC0 / KloWorks and living_room_game_assets"
+metadata/prop_count = 2
+
+[node name="WaterBottle" parent="." instance=ExtResource("1_bottle")]
+position = Vector3(0.13, 0, 0.02)
+rotation = Vector3(0, -0.20944, 0)
+
+[node name="CoffeeMug" type="MeshInstance3D" parent="."]
+position = Vector3(-0.11, 0, 0)
+rotation = Vector3(0, 0.314159, 0)
+scale = Vector3(0.36, 0.36, 0.36)
+mesh = ExtResource("2_cup")

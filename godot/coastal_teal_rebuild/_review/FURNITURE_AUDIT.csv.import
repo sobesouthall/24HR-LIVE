@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cr2rov5i8vvd7"
+
+[deps]
+
+files=["res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Candidate.translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Exact source reference.translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Geometry and silhouette (25).translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Coastal Teal compatibility (20).translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Material flexibility (15).translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Room.translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Camera readability (10).translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Comfort and lived.translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Godot readiness (5).translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Performance practicality (5).translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Weighted total (100).translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Decision.translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Audit evidence.translation"]
+
+source_file="res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.csv"
+dest_files=["res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Candidate.translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Exact source reference.translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Geometry and silhouette (25).translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Coastal Teal compatibility (20).translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Material flexibility (15).translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Room.translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Camera readability (10).translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Comfort and lived.translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Godot readiness (5).translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Performance practicality (5).translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Weighted total (100).translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Decision.translation", "res://coastal_teal_rebuild/_review/FURNITURE_AUDIT.Audit evidence.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

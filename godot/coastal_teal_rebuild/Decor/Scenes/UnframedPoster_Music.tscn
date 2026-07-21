@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://coastal_teal_rebuild/Decor/Textures/poster_music_vnb.png" id="1_texture"]
+
+[sub_resource type="StandardMaterial3D" id="PosterMaterial"]
+albedo_texture = ExtResource("1_texture")
+roughness = 0.76
+texture_filter = 5
+
+[sub_resource type="QuadMesh" id="PrintMesh"]
+material = SubResource("PosterMaterial")
+size = Vector2(0.32, 0.32)
+
+[node name="UnframedPoster_Music" type="Node3D"]
+metadata/source_asset = "VNBP-Leo Low-Poly Home Set Poster 1"
+metadata/aspect_ratio = 1.0
+
+[node name="Print" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.004)
+mesh = SubResource("PrintMesh")

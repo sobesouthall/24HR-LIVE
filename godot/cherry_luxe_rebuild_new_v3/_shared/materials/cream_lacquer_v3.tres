@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_new_v3/_shared/textures/plastic_roughness.png" id="rough_tex"]
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_new_v3/_shared/textures/plastic_normal.png" id="normal_tex"]
+
+[resource]
+resource_name = "Cherry Luxe v3 Satin Cream Lacquer"
+albedo_color = Color(0.960000, 0.880000, 0.770000, 1.000000)
+metallic = 0
+roughness = 0.3
+roughness_texture = ExtResource("rough_tex")
+normal_enabled = true
+normal_scale = 0.07
+normal_texture = ExtResource("normal_tex")
+clearcoat_enabled = true
+clearcoat = 0.34
+clearcoat_roughness = 0.2
+uv1_scale = Vector3(3.4, 3.4, 3.4)
+uv1_triplanar = true
+texture_filter = 5

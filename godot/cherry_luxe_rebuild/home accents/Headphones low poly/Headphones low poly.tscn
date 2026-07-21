@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/tech_plastic.tres" id="1_t"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/lavender_acrylic.tres" id="2_l"]
+
+[sub_resource type="TorusMesh" id="Band"]
+inner_radius = 0.07
+outer_radius = 0.09
+rings = 24
+ring_segments = 8
+material = ExtResource("2_l")
+
+[sub_resource type="CapsuleMesh" id="Cup"]
+radius = 0.035
+height = 0.075
+radial_segments = 12
+rings = 4
+material = ExtResource("1_t")
+
+[sub_resource type="BoxMesh" id="Pad"]
+size = Vector3(0.02, 0.085, 0.06)
+material = ExtResource("2_l")
+
+[sub_resource type="BoxShape3D" id="Col"]
+size = Vector3(0.19, 0.21, 0.09)
+
+[node name="Headphones low poly" type="Node3D"]
+
+[node name="Band" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.115, 0)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(1, 1.22, 1)
+mesh = SubResource("Band")
+
+[node name="CupL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.083, 0.055, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Cup")
+
+[node name="CupR" type="MeshInstance3D" parent="."]
+position = Vector3(0.083, 0.055, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Cup")
+
+[node name="PadL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.052, 0.055, 0)
+mesh = SubResource("Pad")
+
+[node name="PadR" type="MeshInstance3D" parent="."]
+position = Vector3(0.052, 0.055, 0)
+mesh = SubResource("Pad")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.105, 0)
+shape = SubResource("Col")

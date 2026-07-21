@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_shared/scripts/cherry_luxe_furniture.gd" id="1_builder"]
+
+[node name="CherryLuxe_Floor_Lamp_v2_C_Blush_Tripod" type="Node3D"]
+script = ExtResource("1_builder")
+item_type = "floor_lamp"
+variant = 3
+source_basis = "Japanese Apartment Props and Furniture - FBX/standing_lamp.fbx; FurnitureSet_Godot/Scene/Lights/lamp_a.tscn"
+normalized_size = Vector3(0.9, 1.72, 0.52)
+selected_variant = false
+texel_density_px_per_m = 512

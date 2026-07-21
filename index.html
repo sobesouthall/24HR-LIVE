@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#170d20" />
+  <title>24HR LIVE — Stream or Spiral</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game" aria-label="24HR LIVE game">
+    <canvas id="world" width="1280" height="720" aria-label="First-person apartment view"></canvas>
+    <div class="vignette"></div>
+    <div id="flash"></div>
+
+    <header class="broadcast-bar">
+      <div class="live-pill"><span></span> LIVE <b id="runtime">00:00</b></div>
+      <div class="challenge"><small>CHALLENGE</small><strong>MAKE IT TO DAWN</strong></div>
+      <button id="muteButton" class="icon-button" aria-label="Toggle audio">♫</button>
+    </header>
+
+    <section id="stats" class="stats" aria-label="Stream statistics">
+      <div class="stat viewers"><span class="stat-icon">◉</span><span><small>VIEWERS</small><strong id="viewers">1,248</strong></span></div>
+      <div class="stat"><span><small>HYPE</small><strong id="hypeValue">62</strong></span><i><em id="hypeBar"></em></i></div>
+      <div class="stat"><span><small>STAMINA</small><strong id="staminaValue">78</strong></span><i><em id="staminaBar"></em></i></div>
+      <div class="stat danger"><span><small>CONTROVERSY</small><strong id="controversyValue">12</strong></span><i><em id="controversyBar"></em></i></div>
+      <div class="stat"><span><small>QUALITY</small><strong id="qualityValue">84</strong></span><i><em id="qualityBar"></em></i></div>
+      <div class="stat cash"><span><small>DONATIONS</small><strong id="money">$24</strong></span></div>
+    </section>
+
+    <aside class="chat-panel">
+      <div class="chat-head"><span>LIVE CHAT</span><span id="moodLabel">MOOD: CURIOUS</span></div>
+      <div id="chatFeed" class="chat-feed" aria-live="polite"></div>
+    </aside>
+
+    <section class="room-card">
+      <small>CURRENT SHOT</small>
+      <strong id="zoneLabel">STREAM CORNER</strong>
+      <div class="room-score"><span>ROOM APPEAL</span><b id="appealValue">76%</b></div>
+      <i><em id="appealBar"></em></i>
+    </section>
+
+    <div class="crosshair" aria-hidden="true"><span></span><span></span></div>
+    <div id="interaction" class="interaction hidden">
+      <kbd>E</kbd><span><small>INTERACT</small><strong id="interactionName">RING LIGHT</strong></span>
+    </div>
+
+    <div id="toastLayer" class="toast-layer" aria-live="assertive"></div>
+    <div id="combo" class="combo hidden"><small>CONTENT COMBO</small><strong>x<span id="comboValue">2</span></strong></div>
+
+    <section id="decision" class="decision hidden" role="dialog" aria-modal="true">
+      <div class="decision-top"><span id="decisionTag">CHAT DEMAND</span><b id="decisionTimer">12</b></div>
+      <h2 id="decisionTitle">Chat demands a room tour</h2>
+      <p id="decisionBody">They want the unfiltered version. The sink is visible from here.</p>
+      <div id="decisionChoices" class="decision-choices"></div>
+    </section>
+
+    <section id="minigame" class="minigame hidden" role="dialog" aria-modal="true">
+      <small id="miniEyebrow">COOKING CONTENT</small>
+      <h2 id="miniTitle">Flip it at the perfect moment</h2>
+      <p id="miniText">Press SPACE when the marker crosses the sweet spot.</p>
+      <div class="timing-track"><div id="sweetSpot"></div><div id="timingMarker"></div></div>
+      <div class="mini-hint"><kbd>SPACE</kbd> LOCK IT IN</div>
+    </section>
+
+    <section id="startScreen" class="screen start-screen">
+      <div class="start-copy">
+        <div class="brand-kicker">A COZY-CHAOTIC SURVIVAL GAME</div>
+        <h1><span>24HR</span> LIVE</h1>
+        <p>Keep the stream entertaining. Keep the apartment camera-ready. Keep yourself upright.</p>
+        <button id="startButton" class="primary-button">GO LIVE <span>→</span></button>
+        <div class="controls-line"><b>WASD</b> MOVE <b>MOUSE</b> LOOK <b>E</b> INTERACT <b>SHIFT</b> SPRINT</div>
+      </div>
+      <div class="start-panel">
+        <small>TONIGHT'S CONTRACT</small>
+        <h2>Make it to dawn.</h2>
+        <ul>
+          <li><span>01</span> Entertain chat with varied content</li>
+          <li><span>02</span> Manage energy, quality & controversy</li>
+          <li><span>03</span> Survive whatever comes to the door</li>
+        </ul>
+        <div class="risk-note">RECKLESS BITS = HYPE <b>+</b> CONSEQUENCES</div>
+      </div>
+    </section>
+
+    <section id="endScreen" class="screen end-screen hidden">
+      <div class="ending-stamp" id="endingStamp">STREAM COMPLETE</div>
+      <h1 id="endingTitle">You made it to dawn.</h1>
+      <p id="endingBody">Against all odds, the apartment survived. So did your brand.</p>
+      <div class="end-stats">
+        <div><small>PEAK VIEWERS</small><strong id="peakViewers">0</strong></div>
+        <div><small>EARNED</small><strong id="earned">$0</strong></div>
+        <div><small>CLIPS</small><strong id="clipsMade">0</strong></div>
+      </div>
+      <button id="restartButton" class="primary-button">RUN IT BACK <span>↻</span></button>
+    </section>
+
+    <div id="mobileNotice">Best played with a keyboard and mouse.</div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_shared/textures/plaster_02.jpg" id="1_albedoTexture"]
+
+[resource]
+resource_name = "Cherry Luxe v2 Warm Taupe Wall"
+albedo_color = Color(0.860000, 0.760000, 0.720000, 1.000000)
+albedo_texture = ExtResource("1_albedoTexture")
+metallic = 0
+roughness = 0.88
+uv1_scale = Vector3(2.2, 2.2, 2.2)
+uv1_triplanar = true
+texture_filter = 5

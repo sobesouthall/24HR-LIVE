@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Couch/Variants/CoastalTeal_Couch_B_Ocean_Lounge.tscn" id="1_couch"]
+
+[node name="Ocean Teal Hero Couch" type="Node3D"]
+editor_description = "Ocean Teal Hero Couch: the selected P3D Ocean Lounge couch, widened 12%, deepened 12%, and lifted 4% while preserving its complete cushion and throw hierarchy. Pivot remains footprint-center at floor contact; front faces +Z."
+
+[node name="P3DStyledCouch" parent="." instance=ExtResource("1_couch")]
+scale = Vector3(1.12, 1.04, 1.12)
+
+[node name="InteractionAim" type="Marker3D" parent="."]
+position = Vector3(0, 0.48, 0.54)
+
+[node name="CoffeeTableCenterline" type="Marker3D" parent="."]
+position = Vector3(0, 0, 1.5)
+
+[node name="LeftFurnitureLimit" type="Marker3D" parent="."]
+position = Vector3(-1.568, 0, 0)
+
+[node name="RightFurnitureLimit" type="Marker3D" parent="."]
+position = Vector3(1.568, 0, 0)

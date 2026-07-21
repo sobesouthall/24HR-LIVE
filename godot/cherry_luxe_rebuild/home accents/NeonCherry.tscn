@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/led_pink.tres" id="1_p"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/led_lavender.tres" id="2_l"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/clear_acrylic.tres" id="3_g"]
+
+[sub_resource type="TorusMesh" id="Cherry"]
+inner_radius = 0.15
+outer_radius = 0.18
+rings = 28
+ring_segments = 8
+material = ExtResource("1_p")
+
+[sub_resource type="CylinderMesh" id="Stem"]
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.36
+radial_segments = 8
+material = ExtResource("2_l")
+
+[sub_resource type="BoxMesh" id="Back"]
+size = Vector3(0.82, 0.78, 0.025)
+material = ExtResource("3_g")
+
+[node name="NeonCherry" type="Node3D"]
+
+[node name="Backplate" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.39, 0.04)
+mesh = SubResource("Back")
+
+[node name="CherryLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.17, 0.23, 0)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("Cherry")
+
+[node name="CherryRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.17, 0.23, 0)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("Cherry")
+
+[node name="StemLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.08, 0.51, 0)
+rotation = Vector3(0, 0, -0.52)
+mesh = SubResource("Stem")
+
+[node name="StemRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.08, 0.51, 0)
+rotation = Vector3(0, 0, 0.52)
+mesh = SubResource("Stem")
+
+[node name="PinkFill" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.34, -0.16)
+light_color = Color(1, 0.12, 0.36, 1)
+light_energy = 1.25
+omni_range = 3.4

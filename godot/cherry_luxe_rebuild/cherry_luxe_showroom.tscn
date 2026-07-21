@@ -1,0 +1,103 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/furniture and fixtures/Japanese One Room Apartment - FBX/apartment.tscn" id="1_a"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/furniture and fixtures/DSFurniturePack01/Chair.tscn" id="2_ch"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/furniture and fixtures/DSFurniturePack01/CoffeeTable.tscn" id="3_ct"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/furniture and fixtures/DSFurniturePack01/TVStand.tscn" id="4_ts"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/furniture and fixtures/DSFurniturePack01/TV.tscn" id="5_tv"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/furniture and fixtures/DSFurniturePack01/Bookshelf.tscn" id="6_bs"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/furniture and fixtures/Rug.tscn" id="7_r"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/details/curated clusters/StreamerDeskCluster.tscn" id="8_sd"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/details/curated clusters/CableManagementCluster.tscn" id="9_cm"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/details/curated clusters/VanityShelfCluster.tscn" id="10_vs"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/details/curated clusters/CoffeeTableClutterCluster.tscn" id="11_cc"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/details/curated clusters/BedsideChargingCluster.tscn" id="12_bc"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/home accents/NeonCherry.tscn" id="13_n"]
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild/wear/textures/wall_marks.svg" id="14_w"]
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild/wear/textures/dust_soft.svg" id="15_d"]
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild/wear/textures/surface_scuffs.svg" id="16_s"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/textures and lighting/Cherry Luxe LightingRig.tscn" id="17_lr"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.016, 0.008, 0.023, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.34, 0.22, 0.48, 1)
+ambient_light_energy = 0.48
+reflected_light_source = 2
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.82
+
+[node name="CherryLuxeShowroom" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="ApartmentShell" parent="." instance=ExtResource("1_a")]
+
+[node name="Rug" parent="." instance=ExtResource("7_r")]
+position = Vector3(-0.7, 0.001, 0.35)
+
+[node name="Chair" parent="." instance=ExtResource("2_ch")]
+position = Vector3(-1.35, 0.025, 0.2)
+rotation = Vector3(0, -0.45, 0)
+
+[node name="CoffeeTable" parent="." instance=ExtResource("3_ct")]
+position = Vector3(-0.2, 0.025, 0.15)
+
+[node name="CoffeeClutter" parent="." instance=ExtResource("11_cc")]
+position = Vector3(-0.2, 0.465, 0.15)
+
+[node name="TVStand" parent="." instance=ExtResource("4_ts")]
+position = Vector3(1.72, 0, 1.92)
+
+[node name="TV" parent="." instance=ExtResource("5_tv")]
+position = Vector3(1.72, 0.58, 1.9)
+
+[node name="Bookshelf" parent="." instance=ExtResource("6_bs")]
+position = Vector3(-2.56, 0, 1.96)
+
+[node name="StreamerDesk" parent="." instance=ExtResource("8_sd")]
+position = Vector3(1.7, 0, -1.25)
+rotation = Vector3(0, -0.12, 0)
+
+[node name="CableManagement" parent="." instance=ExtResource("9_cm")]
+position = Vector3(1.7, 0.18, -1.03)
+
+[node name="VanityShelf" parent="." instance=ExtResource("10_vs")]
+position = Vector3(-2.45, 1.08, 1.77)
+
+[node name="BedsideCharging" parent="." instance=ExtResource("12_bc")]
+position = Vector3(-2.1, 0.62, -1.42)
+
+[node name="SignatureNeon" parent="." instance=ExtResource("13_n")]
+position = Vector3(0.35, 1.28, 2.30)
+
+[node name="LightingRig" parent="." instance=ExtResource("17_lr")]
+
+[node name="WallWear" type="Decal" parent="."]
+position = Vector3(-1.85, 0.92, 2.32)
+size = Vector3(0.82, 0.62, 0.12)
+texture_albedo = ExtResource("14_w")
+albedo_mix = 0.42
+
+[node name="DustVariation" type="Decal" parent="."]
+position = Vector3(0.4, 0.02, 1.1)
+rotation = Vector3(-1.5708, 0, 0)
+size = Vector3(1.4, 0.1, 1.2)
+texture_albedo = ExtResource("15_d")
+albedo_mix = 0.36
+
+[node name="SurfaceScuffs" type="Decal" parent="."]
+position = Vector3(2.1, 0.025, -0.35)
+rotation = Vector3(-1.5708, 0, 0)
+size = Vector3(0.72, 0.1, 0.72)
+texture_albedo = ExtResource("16_s")
+albedo_mix = 0.36
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(6.25, 3.25, -6.65)
+rotation = Vector3(-0.2, 2.42, 0)
+current = true
+fov = 58.0

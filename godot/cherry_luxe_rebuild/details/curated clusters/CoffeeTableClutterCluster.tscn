@@ -1,0 +1,67 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/cherry_lacquer.tres" id="1_r"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/cream_lacquer.tres" id="2_c"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/lavender_acrylic.tres" id="3_l"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/champagne_gold.tres" id="4_g"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/warm_lamp_emission.tres" id="5_e"]
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild/wear/textures/cup_ring.svg" id="6_ring"]
+
+[sub_resource type="CylinderMesh" id="Mug"]
+top_radius = 0.043
+bottom_radius = 0.039
+height = 0.09
+material = ExtResource("1_r")
+
+[sub_resource type="BoxMesh" id="Book"]
+size = Vector3(0.22, 0.025, 0.16)
+material = ExtResource("3_l")
+
+[sub_resource type="BoxMesh" id="Remote"]
+size = Vector3(0.045, 0.018, 0.16)
+material = ExtResource("1_r")
+
+[sub_resource type="CylinderMesh" id="Candle"]
+top_radius = 0.045
+bottom_radius = 0.047
+height = 0.08
+material = ExtResource("2_c")
+
+[node name="CoffeeTableClutterCluster" type="Node3D"]
+
+[node name="Mug" type="MeshInstance3D" parent="."]
+position = Vector3(0.28, 0.045, -0.06)
+mesh = SubResource("Mug")
+
+[node name="BookBottom" type="MeshInstance3D" parent="."]
+position = Vector3(-0.18, 0.013, 0.03)
+rotation = Vector3(0, -0.12, 0)
+mesh = SubResource("Book")
+
+[node name="BookTop" type="MeshInstance3D" parent="."]
+position = Vector3(-0.17, 0.04, 0.035)
+rotation = Vector3(0, 0.08, 0)
+mesh = SubResource("Book")
+material_override = ExtResource("2_c")
+
+[node name="Remote" type="MeshInstance3D" parent="."]
+position = Vector3(0.08, 0.012, 0.05)
+rotation = Vector3(0, -0.42, 0)
+mesh = SubResource("Remote")
+
+[node name="Candle" type="MeshInstance3D" parent="."]
+position = Vector3(-0.34, 0.04, -0.08)
+mesh = SubResource("Candle")
+
+[node name="CandleGlow" type="OmniLight3D" parent="."]
+position = Vector3(-0.34, 0.11, -0.08)
+light_color = Color(1, 0.48, 0.25, 1)
+light_energy = 0.32
+omni_range = 1.2
+
+[node name="CupRingWear" type="Decal" parent="."]
+position = Vector3(0.16, 0.008, -0.13)
+rotation = Vector3(-1.5708, 0, 0)
+size = Vector3(0.16, 0.08, 0.16)
+texture_albedo = ExtResource("6_ring")
+albedo_mix = 0.55

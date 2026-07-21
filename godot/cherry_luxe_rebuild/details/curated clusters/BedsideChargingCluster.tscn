@@ -1,0 +1,54 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/details/Phone/Phone.tscn" id="1_p"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/cream_lacquer.tres" id="2_c"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/champagne_gold.tres" id="3_g"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/lavender_acrylic.tres" id="4_l"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/cherry_lacquer.tres" id="5_r"]
+
+[sub_resource type="CylinderMesh" id="Puck"]
+top_radius = 0.045
+bottom_radius = 0.047
+height = 0.009
+material = ExtResource("3_g")
+
+[sub_resource type="CylinderMesh" id="Cable"]
+top_radius = 0.0045
+bottom_radius = 0.0045
+height = 0.34
+radial_segments = 8
+material = ExtResource("4_l")
+
+[sub_resource type="CylinderMesh" id="Glass"]
+top_radius = 0.035
+bottom_radius = 0.03
+height = 0.11
+material = ExtResource("4_l")
+
+[sub_resource type="BoxMesh" id="Book"]
+size = Vector3(0.15, 0.024, 0.21)
+material = ExtResource("5_r")
+
+[node name="BedsideChargingCluster" type="Node3D"]
+
+[node name="ChargingPuck" type="MeshInstance3D" parent="."]
+position = Vector3(0.02, 0.005, 0)
+mesh = SubResource("Puck")
+
+[node name="Phone" parent="." instance=ExtResource("1_p")]
+position = Vector3(0.02, 0.011, 0)
+rotation = Vector3(0, -0.18, 0)
+
+[node name="RoutedCable" type="MeshInstance3D" parent="."]
+position = Vector3(0.17, 0.006, 0.05)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Cable")
+
+[node name="WaterGlass" type="MeshInstance3D" parent="."]
+position = Vector3(-0.16, 0.055, -0.02)
+mesh = SubResource("Glass")
+
+[node name="Book" type="MeshInstance3D" parent="."]
+position = Vector3(0.2, 0.013, -0.12)
+rotation = Vector3(0, -0.08, 0)
+mesh = SubResource("Book")

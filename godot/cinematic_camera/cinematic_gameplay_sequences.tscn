@@ -1,0 +1,239 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://cinematic_camera/cinematic_gameplay_director.gd" id="1_director"]
+[ext_resource type="Script" path="res://cinematic_camera/trailer_camera_shot.gd" id="2_shot"]
+[ext_resource type="Script" path="res://cinematic_camera/camera_path.gd" id="3_path"]
+[ext_resource type="Script" path="res://cinematic_camera/camera_path_point.gd" id="4_point"]
+[ext_resource type="Script" path="res://cinematic_camera/cinematic_camera_controller.gd" id="5_camera"]
+[ext_resource type="Script" path="res://cinematic_camera/cinematic_ui_animator.gd" id="6_ui"]
+[ext_resource type="Script" path="res://cinematic_camera/cinematic_sound_cues.gd" id="7_sound"]
+
+[node name="CinematicGameplaySequences" type="Node3D"]
+script = ExtResource("1_director")
+
+[node name="STREAM_START_MOMENT" type="Node3D" parent="."]
+script = ExtResource("2_shot")
+duration_seconds = 7.0
+focal_point = Vector3(-4.05, 1.08, 3.65)
+fov_start = 53.0
+fov_end = 40.0
+ease_in = 0.95
+ease_out = 0.95
+rotation_smoothing = 5.2
+sway_position_amount = 0.004
+sway_rotation_degrees = 0.055
+sway_frequency = 0.14
+
+[node name="Path" type="Path3D" parent="STREAM_START_MOMENT"]
+script = ExtResource("3_path")
+curve_tension = 0.55
+bake_interval = 0.03
+
+[node name="QuietApproach" type="Marker3D" parent="STREAM_START_MOMENT/Path"]
+position = Vector3(-1.45, 1.9, 1.1)
+script = ExtResource("4_point")
+tangent_weight = 0.55
+
+[node name="DeskReveal" type="Marker3D" parent="STREAM_START_MOMENT/Path"]
+position = Vector3(-1.95, 1.88, 1.62)
+script = ExtResource("4_point")
+tangent_weight = 0.56
+
+[node name="MonitorPush" type="Marker3D" parent="STREAM_START_MOMENT/Path"]
+position = Vector3(-2.5, 1.82, 2.12)
+script = ExtResource("4_point")
+tangent_weight = 0.56
+
+[node name="HeroFrame" type="Marker3D" parent="STREAM_START_MOMENT/Path"]
+position = Vector3(-3.02, 1.76, 2.48)
+script = ExtResource("4_point")
+tangent_weight = 0.55
+
+[node name="ROOM_REVEAL" type="Node3D" parent="."]
+script = ExtResource("2_shot")
+duration_seconds = 8.0
+focal_point = Vector3(0, 1.2, -1.6)
+fov_start = 70.0
+fov_end = 63.0
+ease_in = 0.97
+ease_out = 0.97
+rotation_smoothing = 4.0
+sway_position_amount = 0.003
+sway_rotation_degrees = 0.04
+sway_frequency = 0.12
+
+[node name="Path" type="Path3D" parent="ROOM_REVEAL"]
+script = ExtResource("3_path")
+curve_tension = 0.58
+bake_interval = 0.04
+
+[node name="WestWide" type="Marker3D" parent="ROOM_REVEAL/Path"]
+position = Vector3(-4.7, 2.5, 1.65)
+script = ExtResource("4_point")
+tangent_weight = 0.62
+
+[node name="LoungeWide" type="Marker3D" parent="ROOM_REVEAL/Path"]
+position = Vector3(-1.8, 2.55, 3.0)
+script = ExtResource("4_point")
+tangent_weight = 0.64
+
+[node name="LiveWide" type="Marker3D" parent="ROOM_REVEAL/Path"]
+position = Vector3(1.45, 2.5, 3.02)
+script = ExtResource("4_point")
+tangent_weight = 0.64
+
+[node name="KitchenWide" type="Marker3D" parent="ROOM_REVEAL/Path"]
+position = Vector3(5.15, 2.4, 1.12)
+script = ExtResource("4_point")
+tangent_weight = 0.62
+
+[node name="INTERACTION_MOMENT" type="Node3D" parent="."]
+script = ExtResource("2_shot")
+duration_seconds = 6.5
+focal_point = Vector3(0.05, 0.62, -0.62)
+fov_start = 46.0
+fov_end = 39.0
+ease_in = 0.94
+ease_out = 0.95
+rotation_smoothing = 6.0
+sway_position_amount = 0.003
+sway_rotation_degrees = 0.04
+sway_frequency = 0.13
+
+[node name="Path" type="Path3D" parent="INTERACTION_MOMENT"]
+script = ExtResource("3_path")
+curve_tension = 0.46
+bake_interval = 0.025
+
+[node name="CouchContext" type="Marker3D" parent="INTERACTION_MOMENT/Path"]
+position = Vector3(2.0, 1.68, 0.92)
+script = ExtResource("4_point")
+tangent_weight = 0.5
+
+[node name="PromptFrame" type="Marker3D" parent="INTERACTION_MOMENT/Path"]
+position = Vector3(1.45, 1.66, 0.84)
+script = ExtResource("4_point")
+tangent_weight = 0.5
+
+[node name="InteractionClose" type="Marker3D" parent="INTERACTION_MOMENT/Path"]
+position = Vector3(0.82, 1.62, 0.72)
+script = ExtResource("4_point")
+tangent_weight = 0.5
+
+[node name="MOD_ALERT_MOMENT" type="Node3D" parent="."]
+script = ExtResource("2_shot")
+duration_seconds = 7.0
+focal_point = Vector3(-0.305, 1.9, -4.68)
+fov_start = 52.0
+fov_end = 42.0
+ease_in = 0.95
+ease_out = 0.96
+rotation_smoothing = 6.2
+sway_position_amount = 0.002
+sway_rotation_degrees = 0.035
+sway_frequency = 0.12
+
+[node name="Path" type="Path3D" parent="MOD_ALERT_MOMENT"]
+script = ExtResource("3_path")
+curve_tension = 0.45
+bake_interval = 0.025
+
+[node name="CalmBeforeAlert" type="Marker3D" parent="MOD_ALERT_MOMENT/Path"]
+position = Vector3(1.45, 2.08, 0.35)
+script = ExtResource("4_point")
+tangent_weight = 0.48
+
+[node name="AlertHold" type="Marker3D" parent="MOD_ALERT_MOMENT/Path"]
+position = Vector3(1.08, 2.02, -0.35)
+script = ExtResource("4_point")
+tangent_weight = 0.46
+
+[node name="TensionPush" type="Marker3D" parent="MOD_ALERT_MOMENT/Path"]
+position = Vector3(0.68, 1.96, -1.15)
+script = ExtResource("4_point")
+tangent_weight = 0.48
+
+[node name="CHAOS_ESCALATION" type="Node3D" parent="."]
+script = ExtResource("2_shot")
+duration_seconds = 7.5
+focal_point = Vector3(0, 1.0, -1.45)
+fov_start = 55.0
+fov_end = 47.0
+ease_in = 0.94
+ease_out = 0.96
+rotation_smoothing = 5.0
+sway_position_amount = 0.005
+sway_rotation_degrees = 0.065
+sway_frequency = 0.16
+
+[node name="Path" type="Path3D" parent="CHAOS_ESCALATION"]
+script = ExtResource("3_path")
+curve_tension = 0.52
+bake_interval = 0.03
+
+[node name="QuietChat" type="Marker3D" parent="CHAOS_ESCALATION/Path"]
+position = Vector3(-2.4, 2.02, 1.1)
+script = ExtResource("4_point")
+tangent_weight = 0.54
+
+[node name="ActivityBuild" type="Marker3D" parent="CHAOS_ESCALATION/Path"]
+position = Vector3(-1.25, 2.08, 1.38)
+script = ExtResource("4_point")
+tangent_weight = 0.56
+
+[node name="DonationBeat" type="Marker3D" parent="CHAOS_ESCALATION/Path"]
+position = Vector3(0.18, 2.02, 1.28)
+script = ExtResource("4_point")
+tangent_weight = 0.56
+
+[node name="ControlledFinish" type="Marker3D" parent="CHAOS_ESCALATION/Path"]
+position = Vector3(1.62, 1.96, 0.82)
+script = ExtResource("4_point")
+tangent_weight = 0.54
+
+[node name="CINEMATIC_UI_TEST" type="Node3D" parent="."]
+script = ExtResource("2_shot")
+duration_seconds = 8.0
+focal_point = Vector3(0, 0.95, -1.45)
+fov_start = 51.0
+fov_end = 47.0
+ease_in = 0.96
+ease_out = 0.96
+rotation_smoothing = 6.0
+sway_position_amount = 0.002
+sway_rotation_degrees = 0.03
+sway_frequency = 0.11
+
+[node name="Path" type="Path3D" parent="CINEMATIC_UI_TEST"]
+script = ExtResource("3_path")
+curve_tension = 0.42
+bake_interval = 0.025
+
+[node name="IdleState" type="Marker3D" parent="CINEMATIC_UI_TEST/Path"]
+position = Vector3(-1.0, 1.9, 1.08)
+script = ExtResource("4_point")
+tangent_weight = 0.48
+
+[node name="ActiveState" type="Marker3D" parent="CINEMATIC_UI_TEST/Path"]
+position = Vector3(-0.45, 1.88, 0.92)
+script = ExtResource("4_point")
+tangent_weight = 0.48
+
+[node name="AlertState" type="Marker3D" parent="CINEMATIC_UI_TEST/Path"]
+position = Vector3(0.18, 1.86, 0.78)
+script = ExtResource("4_point")
+tangent_weight = 0.48
+
+[node name="CameraController" type="Node3D" parent="."]
+script = ExtResource("5_camera")
+camera_blend_time = 0.3
+depth_of_field_enabled = true
+depth_of_field_amount = 0.1
+depth_of_field_range = 2.2
+keyboard_controls_enabled = false
+
+[node name="CinematicUIAnimator" type="Node" parent="."]
+script = ExtResource("6_ui")
+
+[node name="CinematicSoundCues" type="Node" parent="."]
+script = ExtResource("7_sound")

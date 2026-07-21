@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Supporting/CoffeeTable/CoastalTeal_Coffee_Table_v3_A_Walnut_Glass_Harbor.tscn" id="1_scene"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Supporting/SideTable/CoastalTeal_Side_Table_v3_A_Driftwood_Smoked_Black.tscn" id="2_scene"]
+[node name="CoastalTeal_Table_Pairing_v3_Selected" type="Node3D"]
+[node name="CoffeeTable" parent="." instance=ExtResource("1_scene")]
+position = Vector3(-0.35, 0, 0)
+[node name="SideTable" parent="." instance=ExtResource("2_scene")]
+position = Vector3(1.15, 0, 0.1)

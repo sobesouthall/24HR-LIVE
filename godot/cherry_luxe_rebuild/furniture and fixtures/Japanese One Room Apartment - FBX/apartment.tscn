@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/furniture and fixtures/Japanese One Room Apartment - FBX/FloorPanel.tscn" id="1_f"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/furniture and fixtures/Japanese One Room Apartment - FBX/WallPanel.tscn" id="2_w"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/furniture and fixtures/Japanese One Room Apartment - FBX/CurtainPanel.tscn" id="3_c"]
+
+[node name="apartment" type="Node3D"]
+
+[node name="FloorPanel" parent="." instance=ExtResource("1_f")]
+
+[node name="BackWallLeft" parent="." instance=ExtResource("2_w")]
+position = Vector3(-2, 0, 2.4)
+
+[node name="BackWallCenter" parent="." instance=ExtResource("2_w")]
+position = Vector3(0.4, 0, 2.4)
+
+[node name="BackWallRight" parent="." instance=ExtResource("2_w")]
+position = Vector3(2.4, 0, 2.4)
+scale = Vector3(0.66, 1, 1)
+
+[node name="SideWallA" parent="." instance=ExtResource("2_w")]
+position = Vector3(-3.2, 0, 1.2)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="SideWallB" parent="." instance=ExtResource("2_w")]
+position = Vector3(-3.2, 0, -1.2)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="CurtainLeft" parent="." instance=ExtResource("3_c")]
+position = Vector3(-0.9, 0.16, 2.31)
+
+[node name="CurtainRight" parent="." instance=ExtResource("3_c")]
+position = Vector3(0.3, 0.16, 2.31)

@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_shared/scripts/cherry_luxe_furniture.gd" id="1_builder"]
+
+[node name="CherryLuxe_Dining_Chair_v2_A_Blush_Dining" type="Node3D"]
+script = ExtResource("1_builder")
+item_type = "dining_chair"
+variant = 1
+source_basis = "FurnitureSet_Godot chair scenes; DSFurniturePack01/FBX/Chair.fbx"
+normalized_size = Vector3(0.54, 1.1, 0.54)
+selected_variant = true
+texel_density_px_per_m = 512

@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_new_v3/_shared/textures/marble_11.png" id="albedo_tex"]
+
+[resource]
+resource_name = "Cherry Luxe v3 Cream Marble"
+albedo_color = Color(1.000000, 0.950000, 0.880000, 1.000000)
+albedo_texture = ExtResource("albedo_tex")
+metallic = 0
+roughness = 0.25
+clearcoat_enabled = true
+clearcoat = 0.3
+clearcoat_roughness = 0.15
+uv1_scale = Vector3(0.74, 0.74, 0.74)
+uv1_triplanar = true
+texture_filter = 5

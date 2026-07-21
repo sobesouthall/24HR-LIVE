@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_shared/textures/plastic_roughness.png" id="1_roughnessTexture"]
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_shared/textures/plastic_normal.png" id="2_normalTexture"]
+
+[resource]
+resource_name = "Cherry Luxe v2 Plum Tech Plastic"
+albedo_color = Color(0.070000, 0.040000, 0.090000, 1.000000)
+metallic = 0
+roughness = 0.39
+roughness_texture = ExtResource("1_roughnessTexture")
+normal_enabled = true
+normal_scale = 0.12
+normal_texture = ExtResource("2_normalTexture")
+uv1_scale = Vector3(3.8, 3.8, 3.8)
+uv1_triplanar = true
+texture_filter = 5

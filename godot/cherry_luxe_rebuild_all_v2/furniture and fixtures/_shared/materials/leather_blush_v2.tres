@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_shared/textures/leather_roughness.jpg" id="1_roughnessTexture"]
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_shared/textures/leather_normal.jpg" id="2_normalTexture"]
+
+[resource]
+resource_name = "Cherry Luxe v2 Blush Leather"
+albedo_color = Color(0.820000, 0.430000, 0.560000, 1.000000)
+metallic = 0
+roughness = 0.46
+roughness_texture = ExtResource("1_roughnessTexture")
+normal_enabled = true
+normal_scale = 0.24
+normal_texture = ExtResource("2_normalTexture")
+clearcoat_enabled = true
+clearcoat = 0.14
+clearcoat_roughness = 0.28
+uv1_scale = Vector3(4, 4, 4)
+uv1_triplanar = true
+texture_filter = 5

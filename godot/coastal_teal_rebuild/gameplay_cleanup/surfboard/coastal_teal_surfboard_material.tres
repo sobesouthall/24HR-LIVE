@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://coastal_teal_rebuild/gameplay_cleanup/surfboard/coastal_teal_surfboard.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://coastal_teal_rebuild/gameplay_cleanup/surfboard/pattern_30.png" id="2_pattern"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/pattern_texture = ExtResource("2_pattern")
+shader_parameter/midnight_navy = Color(0.0431, 0.0745, 0.1255, 1)
+shader_parameter/ocean_teal = Color(0, 0.5451, 0.5451, 1)
+shader_parameter/seafoam_green = Color(0.4941, 0.9137, 0.8431, 1)
+shader_parameter/pattern_scale = Vector2(1, 2.15)

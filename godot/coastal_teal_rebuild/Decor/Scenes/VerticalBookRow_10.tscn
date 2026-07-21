@@ -1,0 +1,53 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://coastal_teal_rebuild/Decor/Scenes/book_cluster.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://coastal_teal_rebuild/Decor/Texture/Collection.jpg" id="2_atlas"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Decor/SourceModels/book_occult_knowledge.glb" id="3_book_a"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Decor/SourceModels/book_fortune_telling.glb" id="4_book_b"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Decor/SourceModels/book_cartomancy.glb" id="5_book_c"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Decor/SourceModels/book_conjuring.glb" id="6_book_d"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Decor/SourceModels/book_esotericism.glb" id="7_book_e"]
+
+[sub_resource type="StandardMaterial3D" id="CoverMaterial"]
+albedo_color = Color(0.94, 0.9, 0.82, 1)
+albedo_texture = ExtResource("2_atlas")
+metallic = 0.0
+roughness = 0.75
+texture_filter = 5
+
+[node name="VerticalBookRow_10" type="Node3D"]
+script = ExtResource("1_script")
+cover_material = SubResource("CoverMaterial")
+metadata/visible_book_count = 10
+metadata/source_license = "CC0 / Grimnir"
+
+[node name="Book01" parent="." instance=ExtResource("3_book_a")]
+position = Vector3(0.01, 0.114, 0)
+rotation = Vector3(0, 0, 1.5708)
+[node name="Book02" parent="." instance=ExtResource("4_book_b")]
+position = Vector3(0.04, 0.114, 0)
+rotation = Vector3(0.0349066, 0, 1.55334)
+[node name="Book03" parent="." instance=ExtResource("5_book_c")]
+position = Vector3(0.07, 0.114, 0)
+rotation = Vector3(-0.0174533, 0, 1.58825)
+[node name="Book04" parent="." instance=ExtResource("6_book_d")]
+position = Vector3(0.102, 0.108, 0)
+rotation = Vector3(0, 0, 1.5708)
+[node name="Book05" parent="." instance=ExtResource("7_book_e")]
+position = Vector3(0.137, 0.108, 0)
+rotation = Vector3(0.0261799, 0, 1.55334)
+[node name="Book06" parent="." instance=ExtResource("3_book_a")]
+position = Vector3(0.17, 0.114, 0)
+rotation = Vector3(0, 0, 1.58825)
+[node name="Book07" parent="." instance=ExtResource("4_book_b")]
+position = Vector3(0.2, 0.114, 0)
+rotation = Vector3(-0.0261799, 0, 1.5708)
+[node name="Book08" parent="." instance=ExtResource("5_book_c")]
+position = Vector3(0.23, 0.114, 0)
+rotation = Vector3(0.0174533, 0, 1.55334)
+[node name="Book09" parent="." instance=ExtResource("6_book_d")]
+position = Vector3(0.262, 0.108, 0)
+rotation = Vector3(0, 0, 1.58825)
+[node name="Book10" parent="." instance=ExtResource("7_book_e")]
+position = Vector3(0.297, 0.108, 0)
+rotation = Vector3(-0.0174533, 0, 1.5708)

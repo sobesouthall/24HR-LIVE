@@ -1,0 +1,8 @@
+asset_family,local_evidence,commercial_use_confidence,action_before_production
+Audacious Assets Glassmorphism,"LICENSE.md explicitly permits personal, educational, and commercial use and modification; attribution is not required; redistribution/resale is prohibited",High,"Retain the license with any extracted/recreated subset and do not redistribute the source pack"
+Kenney Game Icons / Expansion / Ranks,"license.txt identifies the assets as CC0; credit is optional",High,"Retain the license and import only the curated glyphs actually used"
+SunGraphica Minimal / Outline / Game UI / Sci Fi UI,"Local SunGraphica info files identify the vendor and package contents but do not contain a usage-rights grant",Pending documentation,"Add the purchase receipt or commercial license text to project records before importing any production asset"
+Mobile Game UI Maker,"No matching local license document was found in the unpacked folder or archive",Pending documentation,"Locate and retain the commercial license before any use"
+Unlabeled 128 px folders,"No license, source mapping, or provenance manifest was found",Low,"Do not use unless each set can be identified and its rights documented"
+Dmochas Trivia Template,"The bundle includes the Ren'Py engine license, but that does not establish rights to the template artwork",Low,"Do not import; if reconsidered, obtain separate artwork-license evidence"
+

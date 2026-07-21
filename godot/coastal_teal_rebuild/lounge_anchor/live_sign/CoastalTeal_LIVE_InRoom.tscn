@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/lounge_anchor/live_sign/CoastalTeal_LIVE_Outlined.tscn" id="1_sign"]
+
+[sub_resource type="BoxShape3D" id="InteractionShape"]
+size = Vector3(3.05, 1.43, 0.20)
+
+[node name="CoastalTeal_LIVE_InRoom" type="Node3D"]
+metadata/asset_role = "In-room signature neon with interaction volume"
+metadata/recommended_world_transform = "frame-inner-edge midpoint X (-0.3051 measured), beam-derived Y (1.81 nominal), Z -4.70, scale (0.82, 0.82, 0.82)"
+
+[node name="OutlinedLiveVisual" parent="." instance=ExtResource("1_sign")]
+illuminated = true
+
+[node name="Interaction" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 1
+metadata/interaction_id = "neon"
+metadata/interaction_label = "OUTLINED CYAN LIVE NEON"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaction"]
+position = Vector3(0, 0.20, -0.08)
+shape = SubResource("InteractionShape")

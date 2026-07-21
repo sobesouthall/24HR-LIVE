@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/_source_geometry/bar_stool_chairs.glb" id="1_geometry"]
+[ext_resource type="Script" path="res://coastal_teal_rebuild/_shared/scripts/restyle_geometry.gd" id="2_script"]
+[sub_resource type="BoxShape3D" id="CollisionShape"]
+size = Vector3(0.3212, 0.79, 0.3212)
+[node name="CoastalTeal_Bar_Stool_Industrial_Selected" type="Node3D"]
+script = ExtResource("2_script")
+item_type = "Bar Stool"
+source_basis = "Chairs_Stool_01 — authored round wood seat and blackened industrial frame"
+normalized_size = Vector3(0.3212, 0.79, 0.3212)
+selected_variant = true
+texel_density_px_per_m = 512
+secondary_patterns = PackedStringArray()
+accent_patterns = PackedStringArray()
+metal_patterns = PackedStringArray()
+emissive_patterns = PackedStringArray()
+glass_patterns = PackedStringArray()
+[node name="Visuals" parent="." instance=ExtResource("1_geometry")]
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+[node name="Shape" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.395, 0)
+shape = SubResource("CollisionShape")

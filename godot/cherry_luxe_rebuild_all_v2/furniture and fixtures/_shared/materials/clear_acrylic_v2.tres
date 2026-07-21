@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3]
+
+[resource]
+resource_name = "Cherry Luxe v2 Clear Blush Acrylic"
+transparency = 1
+albedo_color = Color(0.830000, 0.580000, 0.750000, 0.220000)
+metallic = 0.04
+roughness = 0.1
+clearcoat_enabled = true
+clearcoat = 0.82
+clearcoat_roughness = 0.08
+cull_mode = 2
+texture_filter = 5

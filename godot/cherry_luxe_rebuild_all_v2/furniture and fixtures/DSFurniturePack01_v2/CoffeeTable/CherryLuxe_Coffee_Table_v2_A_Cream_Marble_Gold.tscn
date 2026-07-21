@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_shared/scripts/cherry_luxe_furniture.gd" id="1_builder"]
+
+[node name="CherryLuxe_Coffee_Table_v2_A_Cream_Marble_Gold" type="Node3D"]
+script = ExtResource("1_builder")
+item_type = "coffee_table"
+variant = 1
+source_basis = "DSFurniturePack01/DS Furniture Pack 01/FBX/CoffeeTable.fbx"
+normalized_size = Vector3(1.18, 0.47, 0.66)
+selected_variant = true
+texel_density_px_per_m = 512

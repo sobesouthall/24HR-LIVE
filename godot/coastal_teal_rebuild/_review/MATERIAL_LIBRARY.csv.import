@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cavq7tk5nedbi"
+
+[deps]
+
+files=["res://coastal_teal_rebuild/_review/MATERIAL_LIBRARY.Godot resource.translation", "res://coastal_teal_rebuild/_review/MATERIAL_LIBRARY.Family.translation", "res://coastal_teal_rebuild/_review/MATERIAL_LIBRARY.Albedo and source texture.translation", "res://coastal_teal_rebuild/_review/MATERIAL_LIBRARY.Normal detail.translation", "res://coastal_teal_rebuild/_review/MATERIAL_LIBRARY.Roughness source or value.translation", "res://coastal_teal_rebuild/_review/MATERIAL_LIBRARY.Standardized response.translation", "res://coastal_teal_rebuild/_review/MATERIAL_LIBRARY.Texel density and mapping.translation"]
+
+source_file="res://coastal_teal_rebuild/_review/MATERIAL_LIBRARY.csv"
+dest_files=["res://coastal_teal_rebuild/_review/MATERIAL_LIBRARY.Godot resource.translation", "res://coastal_teal_rebuild/_review/MATERIAL_LIBRARY.Family.translation", "res://coastal_teal_rebuild/_review/MATERIAL_LIBRARY.Albedo and source texture.translation", "res://coastal_teal_rebuild/_review/MATERIAL_LIBRARY.Normal detail.translation", "res://coastal_teal_rebuild/_review/MATERIAL_LIBRARY.Roughness source or value.translation", "res://coastal_teal_rebuild/_review/MATERIAL_LIBRARY.Standardized response.translation", "res://coastal_teal_rebuild/_review/MATERIAL_LIBRARY.Texel density and mapping.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

@@ -1,0 +1,42 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://coastal_teal_rebuild/Decor/Scenes/book_cluster.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://coastal_teal_rebuild/Decor/Texture/Collection.jpg" id="2_atlas"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Decor/SourceModels/book_occult_knowledge.glb" id="3_book_a"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Decor/SourceModels/book_fortune_telling.glb" id="4_book_b"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Decor/SourceModels/book_cartomancy.glb" id="5_book_c"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Decor/SourceModels/book_conjuring.glb" id="6_book_d"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Decor/SourceModels/book_esotericism.glb" id="7_book_e"]
+
+[sub_resource type="StandardMaterial3D" id="CoverMaterial"]
+albedo_color = Color(0.92, 0.88, 0.8, 1)
+albedo_texture = ExtResource("2_atlas")
+metallic = 0.0
+roughness = 0.73
+texture_filter = 5
+
+[node name="BookStack_5" type="Node3D"]
+script = ExtResource("1_script")
+cover_material = SubResource("CoverMaterial")
+metadata/visible_book_count = 5
+metadata/source_license = "CC0 / Grimnir"
+
+[node name="OccultKnowledge" parent="." instance=ExtResource("3_book_a")]
+position = Vector3(0, 0.003, 0)
+rotation = Vector3(0, -0.0872665, 0)
+
+[node name="FortuneTelling" parent="." instance=ExtResource("4_book_b")]
+position = Vector3(0.008, 0.025, -0.004)
+rotation = Vector3(0, 0.0698132, 0)
+
+[node name="Cartomancy" parent="." instance=ExtResource("5_book_c")]
+position = Vector3(-0.006, 0.047, 0.003)
+rotation = Vector3(0, -0.0523599, 0)
+
+[node name="Conjuring" parent="." instance=ExtResource("6_book_d")]
+position = Vector3(0.004, 0.07, -0.002)
+rotation = Vector3(0, 0.10472, 0)
+
+[node name="Esotericism" parent="." instance=ExtResource("7_book_e")]
+position = Vector3(-0.004, 0.1, 0.002)
+rotation = Vector3(0, -0.0349066, 0)

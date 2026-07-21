@@ -1,0 +1,85 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="WoodMaterial"]
+albedo_color = Color(0.455, 0.321, 0.224, 1)
+roughness = 0.54
+
+[sub_resource type="StandardMaterial3D" id="WoodLightMaterial"]
+albedo_color = Color(0.58, 0.414, 0.284, 1)
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="WoodDarkMaterial"]
+albedo_color = Color(0.26, 0.16, 0.11, 1)
+roughness = 0.66
+
+[sub_resource type="StandardMaterial3D" id="HoleMaterial"]
+albedo_color = Color(0.027, 0.045, 0.055, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoardMesh"]
+material = SubResource("WoodMaterial")
+size = Vector3(0.4, 0.032, 0.26)
+
+[sub_resource type="BoxMesh" id="HandleMesh"]
+material = SubResource("WoodMaterial")
+size = Vector3(0.08, 0.032, 0.082)
+
+[sub_resource type="BoxMesh" id="GrainMesh"]
+material = SubResource("WoodLightMaterial")
+size = Vector3(0.285, 0.0015, 0.006)
+
+[sub_resource type="BoxMesh" id="ScoreMesh"]
+material = SubResource("WoodDarkMaterial")
+size = Vector3(0.058, 0.0015, 0.004)
+
+[sub_resource type="CylinderMesh" id="HandleHoleMesh"]
+material = SubResource("HoleMaterial")
+top_radius = 0.013
+bottom_radius = 0.013
+height = 0.002
+radial_segments = 16
+
+[node name="CoastalCuttingBoard" type="Node3D"]
+metadata/source = "Original procedural Godot rebuild informed by the audited UpDraft kitchen cutting-board proportions; no source geometry or textures redistributed."
+metadata/semantic_role = "kitchen food-preparation surface"
+metadata/dimensions_m = "0.48 W x 0.035 H x 0.26 D"
+
+[node name="Board" type="MeshInstance3D" parent="."]
+position = Vector3(-0.04, 0.016, 0)
+mesh = SubResource("BoardMesh")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+position = Vector3(0.2, 0.016, 0)
+mesh = SubResource("HandleMesh")
+
+[node name="HandleHole" type="MeshInstance3D" parent="."]
+position = Vector3(0.204, 0.033, 0)
+mesh = SubResource("HandleHoleMesh")
+
+[node name="GrainA" type="MeshInstance3D" parent="."]
+position = Vector3(-0.075, 0.033, -0.078)
+rotation = Vector3(0, 0.025, 0)
+mesh = SubResource("GrainMesh")
+
+[node name="GrainB" type="MeshInstance3D" parent="."]
+position = Vector3(-0.055, 0.033, 0.002)
+rotation = Vector3(0, -0.018, 0)
+scale = Vector3(0.86, 1, 1)
+mesh = SubResource("GrainMesh")
+
+[node name="GrainC" type="MeshInstance3D" parent="."]
+position = Vector3(-0.09, 0.033, 0.086)
+rotation = Vector3(0, 0.033, 0)
+scale = Vector3(0.72, 1, 1)
+mesh = SubResource("GrainMesh")
+
+[node name="KnifeMarkA" type="MeshInstance3D" parent="."]
+position = Vector3(-0.005, 0.034, -0.035)
+rotation = Vector3(0, -0.38, 0)
+mesh = SubResource("ScoreMesh")
+
+[node name="KnifeMarkB" type="MeshInstance3D" parent="."]
+position = Vector3(0.015, 0.034, -0.012)
+rotation = Vector3(0, -0.56, 0)
+scale = Vector3(0.72, 1, 1)
+mesh = SubResource("ScoreMesh")

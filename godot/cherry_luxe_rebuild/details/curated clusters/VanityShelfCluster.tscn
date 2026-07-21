@@ -1,0 +1,73 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/furniture and fixtures/DSFurniturePack01/Lamp.tscn" id="1_lamp"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/cream_lacquer.tres" id="2_c"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/champagne_gold.tres" id="3_g"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/lavender_acrylic.tres" id="4_l"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/cherry_lacquer.tres" id="5_r"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/satin_cream.tres" id="6_s"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/screen_glass.tres" id="7_m"]
+
+[sub_resource type="BoxMesh" id="Shelf"]
+size = Vector3(1.12, 0.055, 0.34)
+material = ExtResource("2_c")
+
+[sub_resource type="CylinderMesh" id="Bottle"]
+top_radius = 0.025
+bottom_radius = 0.034
+height = 0.13
+material = ExtResource("4_l")
+
+[sub_resource type="CylinderMesh" id="Dish"]
+top_radius = 0.09
+bottom_radius = 0.07
+height = 0.018
+material = ExtResource("3_g")
+
+[sub_resource type="BoxMesh" id="Mirror"]
+size = Vector3(0.36, 0.46, 0.018)
+material = ExtResource("7_m")
+
+[sub_resource type="BoxMesh" id="Cloth"]
+size = Vector3(0.22, 0.035, 0.16)
+material = ExtResource("6_s")
+
+[node name="VanityShelfCluster" type="Node3D"]
+
+[node name="Shelf" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.03, 0)
+mesh = SubResource("Shelf")
+
+[node name="Mirror" type="MeshInstance3D" parent="."]
+position = Vector3(-0.29, 0.29, 0.12)
+rotation = Vector3(0, 0.03, 0)
+mesh = SubResource("Mirror")
+
+[node name="BottleLavender" type="MeshInstance3D" parent="."]
+position = Vector3(0.12, 0.095, 0.02)
+mesh = SubResource("Bottle")
+
+[node name="BottleCherry" type="MeshInstance3D" parent="."]
+position = Vector3(0.2, 0.075, 0.04)
+scale = Vector3(0.82, 0.72, 0.82)
+mesh = SubResource("Bottle")
+material_override = ExtResource("5_r")
+
+[node name="BottleCream" type="MeshInstance3D" parent="."]
+position = Vector3(0.28, 0.085, 0)
+scale = Vector3(0.7, 0.85, 0.7)
+mesh = SubResource("Bottle")
+material_override = ExtResource("2_c")
+
+[node name="TrinketDish" type="MeshInstance3D" parent="."]
+position = Vector3(0.1, 0.049, -0.11)
+mesh = SubResource("Dish")
+
+[node name="FoldedCloth" type="MeshInstance3D" parent="."]
+position = Vector3(-0.08, 0.048, -0.07)
+rotation = Vector3(0, -0.18, 0)
+mesh = SubResource("Cloth")
+
+[node name="WarmLamp" parent="." instance=ExtResource("1_lamp")]
+position = Vector3(0.45, 0.057, 0.03)
+scale = Vector3(0.55, 0.55, 0.55)

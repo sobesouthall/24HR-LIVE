@@ -1,0 +1,265 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://cinematic_camera/trailer_shot_director.gd" id="1_director"]
+[ext_resource type="Script" path="res://cinematic_camera/trailer_camera_shot.gd" id="2_shot"]
+[ext_resource type="Script" path="res://cinematic_camera/camera_path.gd" id="3_path"]
+[ext_resource type="Script" path="res://cinematic_camera/camera_path_point.gd" id="4_point"]
+[ext_resource type="Script" path="res://cinematic_camera/cinematic_camera_controller.gd" id="5_controller"]
+
+[node name="TrailerCameraPaths" type="Node3D"]
+script = ExtResource("1_director")
+
+[node name="APARTMENT_WIDE_INTRO" type="Node3D" parent="."]
+script = ExtResource("2_shot")
+duration_seconds = 8.0
+focal_point = Vector3(0, 1.25, -1.75)
+fov_start = 72.0
+fov_end = 64.0
+ease_in = 0.96
+ease_out = 0.96
+rotation_smoothing = 3.8
+sway_position_amount = 0.006
+sway_rotation_degrees = 0.08
+sway_frequency = 0.14
+
+[node name="Path" type="Path3D" parent="APARTMENT_WIDE_INTRO"]
+script = ExtResource("3_path")
+curve_tension = 0.58
+bake_interval = 0.04
+
+[node name="CouchKitchenReveal" type="Marker3D" parent="APARTMENT_WIDE_INTRO/Path"]
+position = Vector3(-4.65, 2.45, 1.65)
+script = ExtResource("4_point")
+tangent_weight = 0.62
+
+[node name="LoungeEstablish" type="Marker3D" parent="APARTMENT_WIDE_INTRO/Path"]
+position = Vector3(-2.0, 2.55, 3.0)
+script = ExtResource("4_point")
+tangent_weight = 0.66
+
+[node name="LiveSignCenter" type="Marker3D" parent="APARTMENT_WIDE_INTRO/Path"]
+position = Vector3(1.4, 2.48, 3.05)
+script = ExtResource("4_point")
+tangent_weight = 0.66
+
+[node name="KitchenEdge" type="Marker3D" parent="APARTMENT_WIDE_INTRO/Path"]
+position = Vector3(5.15, 2.35, 1.15)
+script = ExtResource("4_point")
+tangent_weight = 0.62
+
+[node name="STREAMER_CORNER_HERO" type="Node3D" parent="."]
+script = ExtResource("2_shot")
+duration_seconds = 7.0
+focal_point = Vector3(-4.05, 1.08, 3.58)
+fov_start = 56.0
+fov_end = 41.0
+ease_in = 0.94
+ease_out = 0.94
+rotation_smoothing = 4.8
+sway_position_amount = 0.007
+sway_rotation_degrees = 0.09
+sway_frequency = 0.17
+
+[node name="Path" type="Path3D" parent="STREAMER_CORNER_HERO"]
+script = ExtResource("3_path")
+curve_tension = 0.62
+bake_interval = 0.035
+
+[node name="DeskThreeQuarter" type="Marker3D" parent="STREAMER_CORNER_HERO/Path"]
+position = Vector3(-1.85, 1.62, 3.0)
+script = ExtResource("4_point")
+tangent_weight = 0.58
+
+[node name="ChairReveal" type="Marker3D" parent="STREAMER_CORNER_HERO/Path"]
+position = Vector3(-2.45, 1.85, 1.55)
+script = ExtResource("4_point")
+tangent_weight = 0.62
+
+[node name="MonitorOrbit" type="Marker3D" parent="STREAMER_CORNER_HERO/Path"]
+position = Vector3(-4.25, 1.78, 1.28)
+script = ExtResource("4_point")
+tangent_weight = 0.62
+
+[node name="RingLightProfile" type="Marker3D" parent="STREAMER_CORNER_HERO/Path"]
+position = Vector3(-5.45, 1.72, 2.15)
+script = ExtResource("4_point")
+tangent_weight = 0.58
+
+[node name="LOUNGE_DETAIL_SHOT" type="Node3D" parent="."]
+script = ExtResource("2_shot")
+duration_seconds = 5.0
+focal_point = Vector3(0.12, 0.58, -0.45)
+fov_start = 43.0
+fov_end = 38.0
+ease_in = 0.92
+ease_out = 0.92
+rotation_smoothing = 6.0
+sway_position_amount = 0.004
+sway_rotation_degrees = 0.06
+sway_frequency = 0.16
+
+[node name="Path" type="Path3D" parent="LOUNGE_DETAIL_SHOT"]
+script = ExtResource("3_path")
+curve_tension = 0.48
+bake_interval = 0.025
+
+[node name="BooksMugCandle" type="Marker3D" parent="LOUNGE_DETAIL_SHOT/Path"]
+position = Vector3(2.0, 1.08, 0.65)
+script = ExtResource("4_point")
+tangent_weight = 0.5
+
+[node name="CoffeeTableSlide" type="Marker3D" parent="LOUNGE_DETAIL_SHOT/Path"]
+position = Vector3(1.15, 1.02, 0.82)
+script = ExtResource("4_point")
+tangent_weight = 0.5
+
+[node name="CouchTexture" type="Marker3D" parent="LOUNGE_DETAIL_SHOT/Path"]
+position = Vector3(-0.15, 1.04, 0.88)
+script = ExtResource("4_point")
+tangent_weight = 0.5
+
+[node name="KITCHEN_ZONE" type="Node3D" parent="."]
+script = ExtResource("2_shot")
+duration_seconds = 6.0
+focal_point = Vector3(3.35, 0.98, 2.55)
+fov_start = 52.0
+fov_end = 45.0
+ease_in = 0.93
+ease_out = 0.93
+rotation_smoothing = 5.2
+sway_position_amount = 0.006
+sway_rotation_degrees = 0.08
+sway_frequency = 0.16
+
+[node name="Path" type="Path3D" parent="KITCHEN_ZONE"]
+script = ExtResource("3_path")
+curve_tension = 0.54
+bake_interval = 0.035
+
+[node name="IslandWide" type="Marker3D" parent="KITCHEN_ZONE/Path"]
+position = Vector3(1.45, 1.58, 0.55)
+script = ExtResource("4_point")
+tangent_weight = 0.56
+
+[node name="MidnightSnack" type="Marker3D" parent="KITCHEN_ZONE/Path"]
+position = Vector3(2.85, 1.48, 0.58)
+script = ExtResource("4_point")
+tangent_weight = 0.58
+
+[node name="IslandPan" type="Marker3D" parent="KITCHEN_ZONE/Path"]
+position = Vector3(4.3, 1.5, 0.72)
+script = ExtResource("4_point")
+tangent_weight = 0.58
+
+[node name="KitchenFinish" type="Marker3D" parent="KITCHEN_ZONE/Path"]
+position = Vector3(5.35, 1.62, 1.12)
+script = ExtResource("4_point")
+tangent_weight = 0.56
+
+[node name="ENTRYWAY_SHOT" type="Node3D" parent="."]
+script = ExtResource("2_shot")
+duration_seconds = 5.0
+focal_point = Vector3(4.25, 1.28, -4.7)
+fov_start = 50.0
+fov_end = 43.0
+ease_in = 0.95
+ease_out = 0.95
+rotation_smoothing = 5.5
+sway_position_amount = 0.004
+sway_rotation_degrees = 0.05
+sway_frequency = 0.14
+
+[node name="Path" type="Path3D" parent="ENTRYWAY_SHOT"]
+script = ExtResource("3_path")
+curve_tension = 0.48
+bake_interval = 0.03
+
+[node name="ClearApproach" type="Marker3D" parent="ENTRYWAY_SHOT/Path"]
+position = Vector3(2.7, 1.72, -1.8)
+script = ExtResource("4_point")
+tangent_weight = 0.52
+
+[node name="DoorCentered" type="Marker3D" parent="ENTRYWAY_SHOT/Path"]
+position = Vector3(3.75, 1.67, -2.1)
+script = ExtResource("4_point")
+tangent_weight = 0.52
+
+[node name="DoorHero" type="Marker3D" parent="ENTRYWAY_SHOT/Path"]
+position = Vector3(5.15, 1.72, -2.52)
+script = ExtResource("4_point")
+tangent_weight = 0.52
+
+[node name="VANITY_PERSONAL_ZONE" type="Node3D" parent="."]
+script = ExtResource("2_shot")
+duration_seconds = 6.0
+focal_point = Vector3(-4.4, 1.42, -4.05)
+fov_start = 49.0
+fov_end = 43.0
+ease_in = 0.94
+ease_out = 0.94
+rotation_smoothing = 5.2
+sway_position_amount = 0.005
+sway_rotation_degrees = 0.07
+sway_frequency = 0.15
+
+[node name="Path" type="Path3D" parent="VANITY_PERSONAL_ZONE"]
+script = ExtResource("3_path")
+curve_tension = 0.5
+bake_interval = 0.03
+
+[node name="PersonalWall" type="Marker3D" parent="VANITY_PERSONAL_ZONE/Path"]
+position = Vector3(-2.15, 1.52, -2.0)
+script = ExtResource("4_point")
+tangent_weight = 0.54
+
+[node name="VanitySidePan" type="Marker3D" parent="VANITY_PERSONAL_ZONE/Path"]
+position = Vector3(-3.2, 1.48, -2.0)
+script = ExtResource("4_point")
+tangent_weight = 0.54
+
+[node name="MirrorPersonality" type="Marker3D" parent="VANITY_PERSONAL_ZONE/Path"]
+position = Vector3(-4.65, 1.5, -2.12)
+script = ExtResource("4_point")
+tangent_weight = 0.54
+
+[node name="LIVE_SIGN_FOCUS" type="Node3D" parent="."]
+script = ExtResource("2_shot")
+duration_seconds = 4.0
+focal_point = Vector3(-0.305, 1.9, -4.66)
+fov_start = 44.0
+fov_end = 29.0
+ease_in = 0.96
+ease_out = 0.98
+rotation_smoothing = 6.5
+sway_position_amount = 0.003
+sway_rotation_degrees = 0.04
+sway_frequency = 0.13
+live_glow_multiplier = 1.18
+
+[node name="Path" type="Path3D" parent="LIVE_SIGN_FOCUS"]
+script = ExtResource("3_path")
+curve_tension = 0.44
+bake_interval = 0.025
+
+[node name="LiveWide" type="Marker3D" parent="LIVE_SIGN_FOCUS/Path"]
+position = Vector3(0.75, 2.08, 0.25)
+script = ExtResource("4_point")
+tangent_weight = 0.48
+
+[node name="GlowApproach" type="Marker3D" parent="LIVE_SIGN_FOCUS/Path"]
+position = Vector3(0.4, 2.0, -0.65)
+script = ExtResource("4_point")
+tangent_weight = 0.48
+
+[node name="LiveClose" type="Marker3D" parent="LIVE_SIGN_FOCUS/Path"]
+position = Vector3(0.05, 1.93, -1.75)
+script = ExtResource("4_point")
+tangent_weight = 0.48
+
+[node name="ShotController" type="Node3D" parent="."]
+script = ExtResource("5_controller")
+camera_blend_time = 0.8
+depth_of_field_enabled = true
+depth_of_field_amount = 0.12
+depth_of_field_range = 1.8
+keyboard_controls_enabled = false

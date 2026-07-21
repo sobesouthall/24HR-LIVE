@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://coastal_teal_rebuild/lounge_anchor/live_sign/coastal_live_sign.gd" id="1_script"]
+
+[node name="CoastalTeal_LIVE_Outlined" type="Node3D"]
+script = ExtResource("1_script")
+metadata/asset_role = "Signature Coastal Teal neon landmark"
+metadata/design = "Condensed italic hollow LIVE outline with concentric cyan and white-hot native tube geometry"
+metadata/dimensions_m = Vector3(3, 1.46, 0.18)
+metadata/subtitle = "FOCUS. CREATE. CONNECT."
+metadata/recommended_in_room_position = Vector3(-0.3051, 1.81, -4.70)
+metadata/recommended_in_room_scale = Vector3(0.82, 0.82, 0.82)

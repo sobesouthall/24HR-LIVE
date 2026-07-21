@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://coastal_teal_rebuild/Decor/Textures/poster_pride_brutalist.jpg" id="1_texture"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/blackened_metal.tres" id="2_frame"]
+
+[sub_resource type="StandardMaterial3D" id="PosterMaterial"]
+albedo_color = Color(0.92, 0.95, 0.97, 1)
+albedo_texture = ExtResource("1_texture")
+metallic = 0.0
+roughness = 0.72
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="FrameMesh"]
+material = ExtResource("2_frame")
+size = Vector3(0.56, 0.691, 0.042)
+
+[sub_resource type="QuadMesh" id="PrintMesh"]
+material = SubResource("PosterMaterial")
+size = Vector2(0.48, 0.611)
+
+[node name="FramedPoster_Pride" type="Node3D"]
+metadata/source_asset = "Grimnir Pride 2026 Brutalist 02, CC0"
+metadata/aspect_ratio = 0.785714
+
+[node name="BlackMetalFrame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.03)
+mesh = SubResource("FrameMesh")
+
+[node name="PridePrint" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.005)
+mesh = SubResource("PrintMesh")

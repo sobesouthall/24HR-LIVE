@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Cherry Luxe Warm Lamp"
+shading_mode = 0
+albedo_color = Color(1, 0.701102, 0.371238, 1)
+emission_enabled = true
+emission = Color(1, 0.445201, 0.147027, 1)
+emission_energy_multiplier = 2.2
+roughness = 0.25

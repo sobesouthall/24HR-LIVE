@@ -1,0 +1,37 @@
+[gd_scene load_steps=9 format=3]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/_source_geometry/paper_lantern_v3.glb" id="1_geometry"]
+[ext_resource type="Script" path="res://cherry_luxe_rebuild_new_v3/_shared/scripts/restyle_geometry.gd" id="2_script"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild_new_v3/_shared/materials/linen_cream_v3.tres" id="3_mat"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild_new_v3/_shared/materials/warm_lamp_v3.tres" id="4_mat"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild_new_v3/_shared/materials/blush_lacquer_v3.tres" id="5_mat"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild_new_v3/_shared/materials/champagne_gold_v3.tres" id="6_mat"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild_new_v3/_shared/materials/warm_lamp_v3.tres" id="7_mat"]
+[sub_resource type="BoxShape3D" id="CollisionShape"]
+size = Vector3(0.2866, 0.72, 0.2911)
+[node name="CherryLuxe_Paper_Lantern_v3_A_Cream_Warm" type="Node3D"]
+script = ExtResource("2_script")
+item_type = "Paper Lantern"
+source_basis = "Japanese Paper Lantern extracted FBX"
+normalized_size = Vector3(0.2866, 0.72, 0.2911)
+selected_variant = true
+texel_density_px_per_m = 512
+primary_material = ExtResource("3_mat")
+secondary_material = ExtResource("4_mat")
+accent_material = ExtResource("5_mat")
+metal_material = ExtResource("6_mat")
+emissive_material = ExtResource("7_mat")
+secondary_patterns = PackedStringArray()
+accent_patterns = PackedStringArray()
+metal_patterns = PackedStringArray()
+emissive_patterns = PackedStringArray("lantern")
+glass_patterns = PackedStringArray()
+practical_light_enabled = true
+[node name="Visuals" parent="." instance=ExtResource("1_geometry")]
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+[node name="Shape" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.36, 0)
+shape = SubResource("CollisionShape")

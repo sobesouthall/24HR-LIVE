@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/converted/ds_furniture/FBX/Bookshelf.fbx" id="1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_shelf"]
+size = Vector3(1.1, 2.0, 0.4)
+
+[node name="Bookshelf" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+position = Vector3(0, 1.0, 0)
+shape = SubResource("BoxShape_shelf")

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Cherry Luxe Screen Glass"
+albedo_color = Color(0.009721, 0.006995, 0.012286, 1)
+metallic = 0.18
+roughness = 0.1
+clearcoat_enabled = true
+clearcoat = 0.9
+clearcoat_roughness = 0.08

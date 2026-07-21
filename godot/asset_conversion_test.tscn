@@ -1,0 +1,59 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://props/chair.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://props/coffee_table.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://props/tv.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://props/bookshelf.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://props/smartphone.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://props/trash_debris.tscn" id="6"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(12, 10)
+
+[sub_resource type="StandardMaterial3D" id="Material_floor"]
+albedo_color = Color(0.18, 0.19, 0.23, 1)
+roughness = 0.85
+
+[sub_resource type="Environment" id="Environment_test"]
+background_mode = 1
+background_color = Color(0.06, 0.04, 0.09, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.55, 0.5, 0.7, 1)
+ambient_light_energy = 0.65
+
+[node name="AssetConversionTest" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_test")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_floor")
+material_override = SubResource("Material_floor")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -35, 0)
+light_energy = 1.4
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(7, 5, 9)
+rotation_degrees = Vector3(-20, 38, 0)
+current = true
+
+[node name="Chair" parent="." instance=ExtResource("1")]
+position = Vector3(-2.5, 0, 0)
+
+[node name="CoffeeTable" parent="." instance=ExtResource("2")]
+position = Vector3(0, 0, 0)
+
+[node name="TV" parent="." instance=ExtResource("3")]
+position = Vector3(2.5, 0, -1)
+
+[node name="Bookshelf" parent="." instance=ExtResource("4")]
+position = Vector3(-4, 0, -2)
+
+[node name="Smartphone" parent="." instance=ExtResource("5")]
+position = Vector3(0, 0.55, 0)
+
+[node name="TrashDebris" parent="." instance=ExtResource("6")]
+position = Vector3(3.5, 0, 2.5)

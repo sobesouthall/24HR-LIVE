@@ -1,0 +1,153 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://coastal_teal_rebuild/_review/snapshot_once.gd" id="1_capture"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Couch/Variants/CoastalTeal_Couch_B_Ocean_Lounge.tscn" id="2_couch"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/AccentChair/Variants/CoastalTeal_AccentChair_A_Harbor_Velvet.tscn" id="3_accent"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Supporting/Desk/CoastalTeal_Streamer_Desk_v3_A_Walnut_Black_Cyan.tscn" id="4_desk"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/StreamerChair/Variants/CoastalTeal_StreamerChair_B_Teal_Circuit.tscn" id="5_streamer"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Supporting/CoffeeTable/CoastalTeal_Coffee_Table_v3_A_Walnut_Glass_Harbor.tscn" id="6_coffee"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Supporting/SideTable/CoastalTeal_Side_Table_v3_A_Driftwood_Smoked_Black.tscn" id="7_side"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Supporting/Shelf/CoastalTeal_Shelf_Set_v3_A_Navy_Teal_Gallery.tscn" id="8_shelf"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Supporting/FloorLamp/CoastalTeal_Floor_Lamp_v3_A_Cream_Black_Warm.tscn" id="9_lamp"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Supporting/Rug/CoastalTeal_Rug_Seafoam_Woven.tscn" id="10_rug"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Props/Greenery/CoastalTeal_Potted_Monstera_Selected.tscn" id="11_plant"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Props/StreamerSetup/CoastalTeal_Gaming_Monitor_Selected.tscn" id="12_monitor"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Props/StreamerSetup/CoastalTeal_Gaming_Keyboard_Selected.tscn" id="13_keyboard"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Props/StreamerSetup/CoastalTeal_Retro_Microphone_Selected.tscn" id="14_mic"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/midnight_navy_wall.tres" id="15_wall"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/driftwood_wood.tres" id="16_floor"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/neon_cyan_emissive.tres" id="17_led"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.008, 0.02, 0.032, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.11, 0.28, 0.32, 1)
+ambient_light_energy = 0.66
+tonemap_mode = 2
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+size = Vector3(8.2, 0.08, 6.0)
+material = ExtResource("16_floor")
+
+[sub_resource type="BoxMesh" id="BackWallMesh"]
+size = Vector3(8.2, 3.25, 0.08)
+material = ExtResource("15_wall")
+
+[sub_resource type="BoxMesh" id="SideWallMesh"]
+size = Vector3(0.08, 3.25, 6.0)
+material = ExtResource("15_wall")
+
+[sub_resource type="BoxMesh" id="LEDMesh"]
+size = Vector3(3.1, 0.028, 0.035)
+material = ExtResource("17_led")
+
+[sub_resource type="LabelSettings" id="TitleSettings"]
+font_size = 34
+font_color = Color(0.70, 1, 0.97, 1)
+outline_size = 10
+outline_color = Color(0.01, 0.04, 0.055, 1)
+
+[node name="CoastalTealMiniRoomVignette" type="Node3D"]
+script = ExtResource("1_capture")
+output_file = "res://coastal_teal_rebuild/_review/screenshots/lounge_vignette.png"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Architecture" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(0, -0.04, 0)
+mesh = SubResource("FloorMesh")
+
+[node name="BackWall" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(0, 1.625, 2.96)
+mesh = SubResource("BackWallMesh")
+
+[node name="SideWall" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(-4.06, 1.625, 0)
+mesh = SubResource("SideWallMesh")
+
+[node name="PrimaryCyanSign" type="MeshInstance3D" parent="Architecture"]
+position = Vector3(1.42, 2.43, 2.84)
+mesh = SubResource("LEDMesh")
+
+[node name="LoungeZone" type="Node3D" parent="."]
+
+[node name="SeafoamRug" parent="LoungeZone" instance=ExtResource("10_rug")]
+position = Vector3(-0.78, 0.01, 0.22)
+
+[node name="OceanLoungeCouch" parent="LoungeZone" instance=ExtResource("2_couch")]
+position = Vector3(-0.75, 0, 1.62)
+
+[node name="HarborVelvetAccentChair" parent="LoungeZone" instance=ExtResource("3_accent")]
+position = Vector3(-2.75, 0, 0.18)
+rotation = Vector3(0, 0.52, 0)
+
+[node name="WalnutCoffeeTable" parent="LoungeZone" instance=ExtResource("6_coffee")]
+position = Vector3(-0.62, 0, 0.28)
+
+[node name="SideTable" parent="LoungeZone" instance=ExtResource("7_side")]
+position = Vector3(-2.35, 0, 1.36)
+
+[node name="WarmFloorLamp" parent="LoungeZone" instance=ExtResource("9_lamp")]
+position = Vector3(-3.25, 0, 1.48)
+rotation = Vector3(0, 0.45, 0)
+
+[node name="LushMonstera" parent="LoungeZone" instance=ExtResource("11_plant")]
+position = Vector3(-3.35, 0, 2.18)
+
+[node name="StreamerZone" type="Node3D" parent="."]
+
+[node name="WalnutStreamerDesk" parent="StreamerZone" instance=ExtResource("4_desk")]
+position = Vector3(2.48, 0, 1.72)
+
+[node name="TealCircuitChair" parent="StreamerZone" instance=ExtResource("5_streamer")]
+position = Vector3(2.35, 0, 0.56)
+rotation = Vector3(0, 3.0, 0)
+
+[node name="Monitor" parent="StreamerZone" instance=ExtResource("12_monitor")]
+position = Vector3(2.48, 0.76, 1.74)
+
+[node name="Keyboard" parent="StreamerZone" instance=ExtResource("13_keyboard")]
+position = Vector3(2.38, 0.76, 1.26)
+
+[node name="Microphone" parent="StreamerZone" instance=ExtResource("14_mic")]
+position = Vector3(3.02, 0.76, 1.36)
+
+[node name="DisplayShelf" parent="." instance=ExtResource("8_shelf")]
+position = Vector3(0.05, 0.82, 2.78)
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="WarmPracticalKey" type="OmniLight3D" parent="."]
+position = Vector3(-1.85, 2.55, -0.35)
+light_color = Color(1, 0.72, 0.5, 1)
+light_energy = 1.36
+omni_range = 7.0
+shadow_enabled = true
+shadow_opacity = 0.24
+
+[node name="CyanTechnologyFill" type="OmniLight3D" parent="."]
+position = Vector3(2.75, 2.15, 0.8)
+light_color = Color(0, 0.89, 1, 1)
+light_energy = 1.06
+omni_range = 6.7
+
+[node name="SeafoamBounce" type="OmniLight3D" parent="."]
+position = Vector3(-2.8, 1.25, -0.2)
+light_color = Color(0.49, 0.91, 0.84, 1)
+light_energy = 0.54
+omni_range = 5.2
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(4.25, 2.35, -5.35)
+rotation = Vector3(-0.14, 2.48, 0)
+current = true
+fov = 40
+
+[node name="Title" type="Label3D" parent="."]
+position = Vector3(1.42, 2.55, 2.76)
+rotation = Vector3(0, 3.141593, 0)
+text = "24HR LIVE"
+label_settings = SubResource("TitleSettings")

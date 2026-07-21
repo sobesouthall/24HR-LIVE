@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_shared/scripts/cherry_luxe_furniture.gd" id="1_builder"]
+
+[node name="CherryLuxe_Shelf_Set_v2_C_Acrylic_Display" type="Node3D"]
+script = ExtResource("1_builder")
+item_type = "shelves"
+variant = 3
+source_basis = "FurnitureSet_Godot/LoafbrrAssets/FurnitureSet/Scene/Shelf/shelf_a.tscn; DSFurniturePack01/FBX/Shelf.fbx"
+normalized_size = Vector3(1.28, 1.62, 0.3)
+selected_variant = false
+texel_density_px_per_m = 512

@@ -1,0 +1,379 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/hero_velvet_lavender.tres" id="1_sofa"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/hero_velvet_blush.tres" id="2_blush"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/satin_cream.tres" id="3_satin"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/hero_champagne_gold.tres" id="4_gold"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/cream_lacquer.tres" id="5_cream"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/cherry_lacquer.tres" id="6_cherry"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/tech_plastic.tres" id="7_tech"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/warm_lamp_emission.tres" id="8_warm"]
+[ext_resource type="Script" path="res://cherry_luxe_rebuild/hero/rounded_box.gd" id="9_round"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/reference_cherry_velvet.tres" id="10_velvet"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/reference_cream_fabric.tres" id="11_woven"]
+
+[sub_resource type="BoxMesh" id="SofaFrame"]
+size = Vector3(2.18, 0.24, 0.74)
+material = ExtResource("10_velvet")
+
+[sub_resource type="BoxMesh" id="SeatCushion"]
+size = Vector3(0.94, 0.18, 0.6)
+material = ExtResource("1_sofa")
+
+[sub_resource type="BoxMesh" id="BackCushion"]
+size = Vector3(0.94, 0.5, 0.16)
+material = ExtResource("1_sofa")
+
+[sub_resource type="BoxMesh" id="Arm"]
+size = Vector3(0.18, 0.44, 0.7)
+material = ExtResource("2_blush")
+
+[sub_resource type="BoxMesh" id="Pillow"]
+size = Vector3(0.4, 0.39, 0.13)
+material = ExtResource("2_blush")
+
+[sub_resource type="BoxMesh" id="Throw"]
+size = Vector3(0.72, 0.035, 0.58)
+material = ExtResource("3_satin")
+
+[sub_resource type="BoxMesh" id="CushionSeam"]
+size = Vector3(0.86, 0.018, 0.018)
+material = ExtResource("3_satin")
+
+[sub_resource type="BoxMesh" id="CoffeeTop"]
+size = Vector3(1.12, 0.055, 0.62)
+material = ExtResource("5_cream")
+
+[sub_resource type="CylinderMesh" id="TableLeg"]
+top_radius = 0.02
+bottom_radius = 0.028
+height = 0.35
+radial_segments = 14
+material = ExtResource("4_gold")
+
+[sub_resource type="CylinderMesh" id="SofaFoot"]
+top_radius = 0.025
+bottom_radius = 0.038
+height = 0.17
+radial_segments = 14
+material = ExtResource("4_gold")
+
+[sub_resource type="BoxMesh" id="Book"]
+size = Vector3(0.22, 0.025, 0.16)
+material = ExtResource("6_cherry")
+
+[sub_resource type="CylinderMesh" id="Mug"]
+top_radius = 0.043
+bottom_radius = 0.039
+height = 0.09
+radial_segments = 18
+material = ExtResource("6_cherry")
+
+[sub_resource type="TorusMesh" id="MugHandle"]
+inner_radius = 0.018
+outer_radius = 0.026
+rings = 16
+ring_segments = 7
+material = ExtResource("6_cherry")
+
+[sub_resource type="CylinderMesh" id="Candle"]
+top_radius = 0.04
+bottom_radius = 0.045
+height = 0.075
+radial_segments = 18
+material = ExtResource("3_satin")
+
+[sub_resource type="CylinderMesh" id="Coaster"]
+top_radius = 0.065
+bottom_radius = 0.065
+height = 0.008
+radial_segments = 24
+material = ExtResource("4_gold")
+
+[sub_resource type="BoxMesh" id="Remote"]
+size = Vector3(0.055, 0.018, 0.18)
+material = ExtResource("7_tech")
+
+[sub_resource type="SphereMesh" id="Flame"]
+radius = 0.018
+height = 0.045
+radial_segments = 12
+rings = 6
+material = ExtResource("8_warm")
+
+[sub_resource type="CylinderMesh" id="PlantPot"]
+top_radius = 0.16
+bottom_radius = 0.12
+height = 0.28
+radial_segments = 20
+material = ExtResource("5_cream")
+
+[sub_resource type="BoxMesh" id="Leaf"]
+size = Vector3(0.1, 0.3, 0.025)
+material = ExtResource("1_sofa")
+
+[sub_resource type="BoxShape3D" id="SofaSeatCol"]
+size = Vector3(2.12, 0.48, 0.75)
+
+[sub_resource type="BoxShape3D" id="SofaBackCol"]
+size = Vector3(2.08, 0.66, 0.2)
+
+[sub_resource type="BoxShape3D" id="TableTopCol"]
+size = Vector3(1.12, 0.055, 0.62)
+
+[sub_resource type="CylinderShape3D" id="TableLegCol"]
+radius = 0.03
+height = 0.35
+
+[node name="HeroLoungeNook" type="Node3D"]
+
+[node name="SofaFrame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.3, 0)
+mesh = SubResource("SofaFrame")
+
+[node name="SofaBackFrame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.72, 0.34)
+scale = Vector3(0.98, 2.35, 0.16)
+mesh = SubResource("SofaFrame")
+
+[node name="FootFL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.88, 0.085, -0.24)
+mesh = SubResource("SofaFoot")
+
+[node name="FootFR" type="MeshInstance3D" parent="."]
+position = Vector3(0.88, 0.085, -0.24)
+mesh = SubResource("SofaFoot")
+
+[node name="FootBL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.88, 0.085, 0.24)
+mesh = SubResource("SofaFoot")
+
+[node name="FootBR" type="MeshInstance3D" parent="."]
+position = Vector3(0.88, 0.085, 0.24)
+mesh = SubResource("SofaFoot")
+
+[node name="SeatLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.51, 0.48, -0.05)
+script = ExtResource("9_round")
+box_size = Vector3(0.94, 0.18, 0.6)
+corner_radius = 0.075
+material_override = ExtResource("10_velvet")
+
+[node name="SeatRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.51, 0.48, -0.05)
+script = ExtResource("9_round")
+box_size = Vector3(0.94, 0.18, 0.6)
+corner_radius = 0.075
+material_override = ExtResource("10_velvet")
+
+[node name="BackLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.51, 0.79, 0.27)
+rotation = Vector3(-0.18, 0, 0)
+script = ExtResource("9_round")
+box_size = Vector3(0.94, 0.43, 0.16)
+corner_radius = 0.07
+material_override = ExtResource("10_velvet")
+
+[node name="BackRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.51, 0.79, 0.27)
+rotation = Vector3(-0.18, 0, 0)
+script = ExtResource("9_round")
+box_size = Vector3(0.94, 0.43, 0.16)
+corner_radius = 0.07
+material_override = ExtResource("10_velvet")
+
+[node name="BackSeamLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.51, 0.985, 0.17)
+rotation = Vector3(-0.18, 0, 0)
+mesh = SubResource("CushionSeam")
+
+[node name="BackSeamRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.51, 0.985, 0.17)
+rotation = Vector3(-0.18, 0, 0)
+mesh = SubResource("CushionSeam")
+
+[node name="SeatSeamLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.51, 0.56, -0.355)
+mesh = SubResource("CushionSeam")
+
+[node name="SeatSeamRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.51, 0.56, -0.355)
+mesh = SubResource("CushionSeam")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-1.03, 0.57, -0.01)
+script = ExtResource("9_round")
+box_size = Vector3(0.18, 0.44, 0.7)
+corner_radius = 0.06
+material_override = ExtResource("10_velvet")
+
+[node name="ArmRight" type="MeshInstance3D" parent="."]
+position = Vector3(1.03, 0.57, -0.01)
+script = ExtResource("9_round")
+box_size = Vector3(0.18, 0.44, 0.7)
+corner_radius = 0.06
+material_override = ExtResource("10_velvet")
+
+[node name="CherryPillow" type="MeshInstance3D" parent="."]
+position = Vector3(-0.73, 0.72, -0.31)
+rotation = Vector3(-0.18, 0.1, -0.12)
+script = ExtResource("9_round")
+box_size = Vector3(0.4, 0.39, 0.13)
+corner_radius = 0.06
+material_override = ExtResource("2_blush")
+
+[node name="CreamPillow" type="MeshInstance3D" parent="."]
+position = Vector3(0.68, 0.7, -0.31)
+rotation = Vector3(-0.16, -0.08, 0.13)
+script = ExtResource("9_round")
+box_size = Vector3(0.4, 0.39, 0.13)
+corner_radius = 0.06
+material_override = ExtResource("11_woven")
+
+[node name="LavenderLumbar" type="MeshInstance3D" parent="."]
+position = Vector3(0.04, 0.69, -0.34)
+rotation = Vector3(-0.13, 0.02, -0.03)
+script = ExtResource("9_round")
+box_size = Vector3(0.48, 0.27, 0.12)
+corner_radius = 0.055
+material_override = ExtResource("1_sofa")
+
+[node name="SatinThrow" type="MeshInstance3D" parent="."]
+position = Vector3(0.08, 0.59, -0.37)
+rotation = Vector3(0.04, -0.08, 0)
+script = ExtResource("9_round")
+box_size = Vector3(0.72, 0.035, 0.58)
+corner_radius = 0.014
+material_override = ExtResource("11_woven")
+
+[node name="ThrowDrape" type="MeshInstance3D" parent="."]
+position = Vector3(0.28, 0.38, -0.41)
+rotation = Vector3(-0.04, -0.08, 0.02)
+script = ExtResource("9_round")
+box_size = Vector3(0.48, 0.38, 0.025)
+corner_radius = 0.01
+material_override = ExtResource("11_woven")
+
+[node name="CoffeeTop" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.39, -1.12)
+script = ExtResource("9_round")
+box_size = Vector3(1.12, 0.055, 0.62)
+corner_radius = 0.025
+material_override = ExtResource("5_cream")
+
+[node name="CoffeeLowerShelf" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.24, -1.12)
+scale = Vector3(0.82, 0.72, 0.78)
+mesh = SubResource("CoffeeTop")
+material_override = ExtResource("2_blush")
+
+[node name="CoffeeLegL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.43, 0.175, -1.12)
+mesh = SubResource("TableLeg")
+
+[node name="CoffeeLegR" type="MeshInstance3D" parent="."]
+position = Vector3(0.43, 0.175, -1.12)
+mesh = SubResource("TableLeg")
+
+[node name="BookBottom" type="MeshInstance3D" parent="."]
+position = Vector3(-0.28, 0.43, -1.08)
+rotation = Vector3(0, 0.14, 0)
+mesh = SubResource("Book")
+
+[node name="BookTop" type="MeshInstance3D" parent="."]
+position = Vector3(-0.27, 0.458, -1.08)
+rotation = Vector3(0, -0.07, 0)
+mesh = SubResource("Book")
+material_override = ExtResource("1_sofa")
+
+[node name="Mug" type="MeshInstance3D" parent="."]
+position = Vector3(0.27, 0.46, -1.08)
+mesh = SubResource("Mug")
+
+[node name="MugCoaster" type="MeshInstance3D" parent="."]
+position = Vector3(0.27, 0.422, -1.08)
+mesh = SubResource("Coaster")
+
+[node name="MugHandle" type="MeshInstance3D" parent="."]
+position = Vector3(0.315, 0.465, -1.08)
+rotation = Vector3(0, 1.5708, 0)
+mesh = SubResource("MugHandle")
+
+[node name="Candle" type="MeshInstance3D" parent="."]
+position = Vector3(0.05, 0.45, -1.27)
+mesh = SubResource("Candle")
+
+[node name="Flame" type="MeshInstance3D" parent="."]
+position = Vector3(0.05, 0.505, -1.27)
+mesh = SubResource("Flame")
+
+[node name="CandleGlow" type="OmniLight3D" parent="."]
+position = Vector3(0.05, 0.55, -1.27)
+light_color = Color(1, 0.49, 0.29, 1)
+light_energy = 0.16
+omni_range = 0.8
+
+[node name="Remote" type="MeshInstance3D" parent="."]
+position = Vector3(0.35, 0.43, -1.27)
+rotation = Vector3(0, -0.2, 0)
+mesh = SubResource("Remote")
+
+[node name="BeautyTray" type="MeshInstance3D" parent="."]
+position = Vector3(-0.02, 0.425, -1.0)
+rotation = Vector3(0, 0.12, 0)
+script = ExtResource("9_round")
+box_size = Vector3(0.26, 0.018, 0.16)
+corner_radius = 0.007
+material_override = ExtResource("4_gold")
+
+[node name="SkincareMini" type="MeshInstance3D" parent="."]
+position = Vector3(-0.05, 0.48, -0.98)
+scale = Vector3(0.62, 0.72, 0.62)
+mesh = SubResource("Candle")
+material_override = ExtResource("2_blush")
+
+[node name="PlantPot" type="MeshInstance3D" parent="."]
+position = Vector3(1.28, 0.14, 0.22)
+mesh = SubResource("PlantPot")
+
+[node name="LeafA" type="MeshInstance3D" parent="."]
+position = Vector3(1.28, 0.47, 0.22)
+rotation = Vector3(0, 0, -0.32)
+mesh = SubResource("Leaf")
+
+[node name="LeafB" type="MeshInstance3D" parent="."]
+position = Vector3(1.38, 0.49, 0.2)
+rotation = Vector3(0.15, 0.3, 0.42)
+scale = Vector3(0.86, 0.92, 0.86)
+mesh = SubResource("Leaf")
+
+[node name="LeafC" type="MeshInstance3D" parent="."]
+position = Vector3(1.18, 0.45, 0.18)
+rotation = Vector3(-0.12, -0.2, -0.55)
+scale = Vector3(0.8, 0.84, 0.8)
+mesh = SubResource("Leaf")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="SofaSeat" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.48, -0.02)
+shape = SubResource("SofaSeatCol")
+
+[node name="SofaBack" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.82, 0.3)
+rotation = Vector3(-0.18, 0, 0)
+shape = SubResource("SofaBackCol")
+
+[node name="CoffeeTop" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.39, -1.12)
+shape = SubResource("TableTopCol")
+
+[node name="CoffeeLegL" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.43, 0.175, -1.12)
+shape = SubResource("TableLegCol")
+
+[node name="CoffeeLegR" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.43, 0.175, -1.12)
+shape = SubResource("TableLegCol")

@@ -1,0 +1,123 @@
+[gd_scene load_steps=12 format=3]
+
+[sub_resource type="StandardMaterial3D" id="TrayMaterial"]
+albedo_color = Color(0.043, 0.203, 0.226, 1)
+metallic = 0.12
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="TrayInsetMaterial"]
+albedo_color = Color(0.043, 0.075, 0.125, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="KeyMaterial"]
+albedo_color = Color(0.66, 0.59, 0.43, 1)
+metallic = 0.82
+roughness = 0.27
+
+[sub_resource type="BoxMesh" id="TrayBaseMesh"]
+material = SubResource("TrayMaterial")
+size = Vector3(0.34, 0.025, 0.22)
+
+[sub_resource type="BoxMesh" id="TrayInsetMesh"]
+material = SubResource("TrayInsetMaterial")
+size = Vector3(0.296, 0.01, 0.176)
+
+[sub_resource type="BoxMesh" id="LongRimMesh"]
+material = SubResource("TrayMaterial")
+size = Vector3(0.34, 0.04, 0.018)
+
+[sub_resource type="BoxMesh" id="ShortRimMesh"]
+material = SubResource("TrayMaterial")
+size = Vector3(0.018, 0.04, 0.184)
+
+[sub_resource type="TorusMesh" id="KeyHeadMesh"]
+material = SubResource("KeyMaterial")
+inner_radius = 0.012
+outer_radius = 0.024
+rings = 12
+ring_segments = 8
+
+[sub_resource type="TorusMesh" id="KeyRingMesh"]
+material = SubResource("KeyMaterial")
+inner_radius = 0.028
+outer_radius = 0.035
+rings = 16
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="KeyShaftMesh"]
+material = SubResource("KeyMaterial")
+size = Vector3(0.075, 0.008, 0.01)
+
+[sub_resource type="BoxMesh" id="KeyToothMesh"]
+material = SubResource("KeyMaterial")
+size = Vector3(0.018, 0.008, 0.018)
+
+[node name="KeyTray" type="Node3D"]
+metadata/source = "Original procedural Godot rebuild informed by audited Unity tray and key-ring silhouettes; no source geometry or textures redistributed."
+metadata/semantic_role = "entry key drop and readable clue prop"
+metadata/dimensions_m = "0.34 W x 0.07 H x 0.22 D"
+
+[node name="TrayBase" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.0125, 0)
+mesh = SubResource("TrayBaseMesh")
+
+[node name="InsetPad" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.03, 0)
+mesh = SubResource("TrayInsetMesh")
+
+[node name="FrontRim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.04, 0.101)
+mesh = SubResource("LongRimMesh")
+
+[node name="BackRim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.04, -0.101)
+mesh = SubResource("LongRimMesh")
+
+[node name="LeftRim" type="MeshInstance3D" parent="."]
+position = Vector3(-0.161, 0.04, 0)
+mesh = SubResource("ShortRimMesh")
+
+[node name="RightRim" type="MeshInstance3D" parent="."]
+position = Vector3(0.161, 0.04, 0)
+mesh = SubResource("ShortRimMesh")
+
+[node name="KeyRing" type="MeshInstance3D" parent="."]
+position = Vector3(-0.046, 0.041, 0.011)
+mesh = SubResource("KeyRingMesh")
+
+[node name="BrassKey" type="Node3D" parent="."]
+position = Vector3(-0.018, 0.046, 0.005)
+rotation = Vector3(0, 0.34, 0)
+
+[node name="Head" type="MeshInstance3D" parent="BrassKey"]
+position = Vector3(-0.037, 0, 0)
+mesh = SubResource("KeyHeadMesh")
+
+[node name="Shaft" type="MeshInstance3D" parent="BrassKey"]
+position = Vector3(0.018, 0, 0)
+mesh = SubResource("KeyShaftMesh")
+
+[node name="ToothA" type="MeshInstance3D" parent="BrassKey"]
+position = Vector3(0.052, 0, 0.008)
+mesh = SubResource("KeyToothMesh")
+
+[node name="ToothB" type="MeshInstance3D" parent="BrassKey"]
+position = Vector3(0.066, 0, -0.007)
+mesh = SubResource("KeyToothMesh")
+
+[node name="SilverKey" type="Node3D" parent="."]
+position = Vector3(0.052, 0.049, -0.026)
+rotation = Vector3(0, -0.72, 0)
+scale = Vector3(0.88, 0.88, 0.88)
+
+[node name="Head" type="MeshInstance3D" parent="SilverKey"]
+position = Vector3(-0.037, 0, 0)
+mesh = SubResource("KeyHeadMesh")
+
+[node name="Shaft" type="MeshInstance3D" parent="SilverKey"]
+position = Vector3(0.018, 0, 0)
+mesh = SubResource("KeyShaftMesh")
+
+[node name="Tooth" type="MeshInstance3D" parent="SilverKey"]
+position = Vector3(0.055, 0, -0.008)
+mesh = SubResource("KeyToothMesh")

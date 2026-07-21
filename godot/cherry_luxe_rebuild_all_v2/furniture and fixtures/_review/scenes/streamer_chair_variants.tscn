@@ -1,0 +1,92 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_review/review_capture.gd" id="1_capture"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_shared/materials/warm_taupe_wall_v2.tres" id="2_wall"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.030, 0.014, 0.045, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.52, 0.43, 0.62, 1)
+ambient_light_energy = 0.42
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="ReviewFloorMaterial"]
+albedo_color = Color(0.07, 0.028, 0.075, 1)
+metallic = 0.08
+roughness = 0.62
+
+[sub_resource type="PlaneMesh" id="Floor"]
+size = Vector2(20, 20)
+material = SubResource("ReviewFloorMaterial")
+
+[sub_resource type="StandardMaterial3D" id="ModuleBackdropMaterial"]
+albedo_color = Color(0.12, 0.045, 0.15, 1)
+roughness = 0.82
+
+[sub_resource type="PlaneMesh" id="Backdrop"]
+size = Vector2(14, 4)
+material = ExtResource("2_wall")
+
+[sub_resource type="LabelSettings" id="TitleSettings"]
+font_size = 34
+font_color = Color(0.98, 0.88, 0.93, 1)
+outline_size = 10
+outline_color = Color(0.05, 0.02, 0.08, 1)
+
+[node name="Review_Streamer_Chair" type="Node3D"]
+script = ExtResource("1_capture")
+variant_paths = PackedStringArray("res://cherry_luxe_rebuild_all_v2/furniture and fixtures/GamingRoomFurniture_v2/StreamerChair/CherryLuxe_Streamer_Chair_v2_A_Blush_Leather_Gold.tscn", "res://cherry_luxe_rebuild_all_v2/furniture and fixtures/GamingRoomFurniture_v2/StreamerChair/CherryLuxe_Streamer_Chair_v2_B_Cream_Woven_Lavender.tscn", "res://cherry_luxe_rebuild_all_v2/furniture and fixtures/GamingRoomFurniture_v2/StreamerChair/CherryLuxe_Streamer_Chair_v2_C_Cherry_Lavender_Night.tscn")
+variant_labels = PackedStringArray("A\nBlush Leather Gold", "B\nCream Woven Lavender", "C\nCherry Lavender Night")
+output_file = "res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_review/screenshots/streamer_chair_variants.png"
+spacing = 1.65
+label_height = 1.52
+title_height = 1.90
+title = "Streamer Chair — Cherry Luxe v2 Candidate Review"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.015, 0)
+mesh = SubResource("Floor")
+
+[node name="Backdrop" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.0, 1.75)
+rotation = Vector3(-1.570796, 0, 0)
+mesh = SubResource("Backdrop")
+
+[node name="Key" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.82, -0.58, 0)
+light_color = Color(1, 0.80, 0.75, 1)
+light_energy = 0.82
+shadow_enabled = true
+shadow_opacity = 0.42
+
+[node name="LavenderFill" type="OmniLight3D" parent="."]
+position = Vector3(-3.4, 3.2, 2.3)
+light_color = Color(0.63, 0.46, 1, 1)
+light_energy = 1.05
+omni_range = 9.0
+
+[node name="PinkRim" type="OmniLight3D" parent="."]
+position = Vector3(3.6, 2.4, 0.4)
+light_color = Color(1, 0.26, 0.52, 1)
+light_energy = 0.72
+omni_range = 8.0
+
+[node name="WarmFill" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.6, 3.5)
+light_color = Color(1, 0.72, 0.52, 1)
+light_energy = 0.58
+omni_range = 10.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+fov = 46.0
+
+[node name="Title" type="Label3D" parent="."]
+position = Vector3(0, 2.18, -0.45)
+rotation = Vector3(0, 3.141593, 0)
+text = "Streamer Chair"
+label_settings = SubResource("TitleSettings")

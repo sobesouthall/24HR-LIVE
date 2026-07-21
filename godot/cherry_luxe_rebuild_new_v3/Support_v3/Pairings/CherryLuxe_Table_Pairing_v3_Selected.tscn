@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/Support_v3/CoffeeTable/CherryLuxe_Coffee_Table_v3_A_Cream_Marble_Gold.tscn" id="1_scene"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/Support_v3/SideTable/CherryLuxe_Side_Table_v3_A_Cream_Marble_Gold.tscn" id="2_scene"]
+[node name="CherryLuxe_Table_Pairing_v3_Selected" type="Node3D"]
+[node name="CoffeeTable" parent="." instance=ExtResource("1_scene")]
+position = Vector3(-0.35, 0, 0)
+[node name="SideTable" parent="." instance=ExtResource("2_scene")]
+position = Vector3(1.15, 0, 0.1)

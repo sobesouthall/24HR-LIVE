@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/_source_geometry/rug_3d_exports.glb" id="1_geometry"]
+[ext_resource type="Script" path="res://coastal_teal_rebuild/_shared/scripts/restyle_geometry.gd" id="2_script"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/seafoam_rug.tres" id="3_rug"]
+
+[sub_resource type="BoxShape3D" id="RugShape"]
+size = Vector3(3.2, 0.0557, 1.9415)
+
+[node name="CoastalTeal_Rug_Seafoam_Woven" type="Node3D"]
+script = ExtResource("2_script")
+item_type = "Rug"
+source_basis = "3D Exports carpet.obj geometry with Carpet012 PBR texture family"
+normalized_size = Vector3(3.2, 0.0557, 1.9415)
+selected_variant = true
+texel_density_px_per_m = 512
+primary_material = ExtResource("3_rug")
+
+[node name="Visuals" parent="." instance=ExtResource("1_geometry")]
+
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.02785, 0)
+shape = SubResource("RugShape")

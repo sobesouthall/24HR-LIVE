@@ -1,0 +1,94 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/details/workstation/Monitor.tscn" id="1_m"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/details/workstation/Keyboard.tscn" id="2_k"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/details/Phone/Phone.tscn" id="3_p"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild/home accents/Headphones low poly/Headphones low poly.tscn" id="4_h"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/cream_lacquer.tres" id="5_c"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/champagne_gold.tres" id="6_g"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/cherry_lacquer.tres" id="7_r"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/led_pink.tres" id="8_e"]
+
+[sub_resource type="BoxMesh" id="Desk"]
+size = Vector3(1.55, 0.065, 0.68)
+material = ExtResource("5_c")
+
+[sub_resource type="CylinderMesh" id="Leg"]
+top_radius = 0.025
+bottom_radius = 0.032
+height = 0.72
+material = ExtResource("6_g")
+
+[sub_resource type="CylinderMesh" id="Mug"]
+top_radius = 0.043
+bottom_radius = 0.039
+height = 0.09
+material = ExtResource("7_r")
+
+[sub_resource type="BoxMesh" id="Notebook"]
+size = Vector3(0.16, 0.018, 0.22)
+material = ExtResource("7_r")
+
+[sub_resource type="BoxMesh" id="LedBar"]
+size = Vector3(0.72, 0.015, 0.018)
+material = ExtResource("8_e")
+
+[sub_resource type="BoxShape3D" id="DeskCol"]
+size = Vector3(1.53, 0.76, 0.66)
+
+[node name="StreamerDeskCluster" type="Node3D"]
+
+[node name="DeskTop" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.735, 0)
+mesh = SubResource("Desk")
+
+[node name="LegFL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.68, 0.36, -0.25)
+mesh = SubResource("Leg")
+
+[node name="LegFR" type="MeshInstance3D" parent="."]
+position = Vector3(0.68, 0.36, -0.25)
+mesh = SubResource("Leg")
+
+[node name="LegBL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.68, 0.36, 0.25)
+mesh = SubResource("Leg")
+
+[node name="LegBR" type="MeshInstance3D" parent="."]
+position = Vector3(0.68, 0.36, 0.25)
+mesh = SubResource("Leg")
+
+[node name="Monitor" parent="." instance=ExtResource("1_m")]
+position = Vector3(0.08, 0.77, 0.08)
+
+[node name="Keyboard" parent="." instance=ExtResource("2_k")]
+position = Vector3(0.08, 0.77, -0.18)
+
+[node name="Phone" parent="." instance=ExtResource("3_p")]
+position = Vector3(0.47, 0.77, -0.16)
+rotation = Vector3(0, -0.18, 0)
+
+[node name="Headphones" parent="." instance=ExtResource("4_h")]
+position = Vector3(-0.52, 0.77, 0.03)
+rotation = Vector3(0, 0.32, 0)
+
+[node name="Mug" type="MeshInstance3D" parent="."]
+position = Vector3(0.58, 0.815, 0.13)
+mesh = SubResource("Mug")
+
+[node name="Notebook" type="MeshInstance3D" parent="."]
+position = Vector3(-0.34, 0.79, -0.15)
+rotation = Vector3(0, 0.12, 0)
+mesh = SubResource("Notebook")
+
+[node name="PinkLEDBar" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.735, 0.331)
+mesh = SubResource("LedBar")
+
+[node name="DeskCollision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape3D" parent="DeskCollision"]
+position = Vector3(0, 0.38, 0)
+shape = SubResource("DeskCol")

@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://coastal_teal_rebuild/_shared/textures/monstera_color.png" id="albedo_tex"]
+
+[resource]
+resource_name = "Foliage Green"
+transparency = 2
+alpha_scissor_threshold = 0.33
+albedo_color = Color(0.180000, 0.490000, 0.200000, 1.000000)
+albedo_texture = ExtResource("albedo_tex")
+metallic = 0
+roughness = 0.78
+cull_mode = 2
+texture_filter = 5

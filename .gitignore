@@ -1,0 +1,48 @@
+# Secrets and local backend configuration
+.env
+.env.*
+!.env.example
+backend/audience-canon/.env
+
+# Runtime and editor caches
+.godot-cache/
+.godot-config/
+.godot-data/
+godot/.godot/
+node_modules/
+
+# Local tools, temporary files, and editor/build caches
+.tools/
+.tmp/
+.tmpcatalog/
+.agents/
+.codex/
+tmp/
+unity/
+
+# Backups and generated review artifacts
+data backup/
+outputs/
+out/
+video/
+audit/visual_evidence/
+*.zip
+*.rar
+*.7z
+
+# Third-party source packs are intentionally not redistributed
+assets/third_party/
+assets/
+
+# Generated/exported media
+public/media/
+godot/trailer_exports/mpeg/
+godot/trailer_exports/stills/
+godot/trailer_exports/*.png
+godot/polish/**/screenshots/
+godot/cinematic_staging_exports/
+godot/gameplay_recording_exports/
+
+# Local test/runtime output
+*.log
+coverage/

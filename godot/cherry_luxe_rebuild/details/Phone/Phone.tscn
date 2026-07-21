@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/lavender_acrylic.tres" id="1_a"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/screen_glass.tres" id="2_s"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/champagne_gold.tres" id="3_g"]
+
+[sub_resource type="BoxMesh" id="Body"]
+size = Vector3(0.074, 0.009, 0.148)
+material = ExtResource("1_a")
+
+[sub_resource type="BoxMesh" id="Screen"]
+size = Vector3(0.066, 0.0015, 0.133)
+material = ExtResource("2_s")
+
+[sub_resource type="BoxShape3D" id="Col"]
+size = Vector3(0.072, 0.008, 0.146)
+
+[node name="Phone" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.0045, 0)
+mesh = SubResource("Body")
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.0098, 0)
+mesh = SubResource("Screen")
+
+[node name="CameraRing" type="MeshInstance3D" parent="."]
+position = Vector3(-0.022, 0.0108, 0.05)
+scale = Vector3(0.12, 0.015, 0.12)
+mesh = SubResource("Body")
+material_override = ExtResource("3_g")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.004, 0)
+shape = SubResource("Col")

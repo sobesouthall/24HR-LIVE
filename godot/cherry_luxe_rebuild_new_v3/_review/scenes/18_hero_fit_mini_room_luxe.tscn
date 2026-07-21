@@ -1,0 +1,148 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://cherry_luxe_rebuild_new_v3/_review/snapshot_once.gd" id="1_capture"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/Couch_v3/Variants/CherryLuxe_Couch_v3_A_Blush_Luxe.tscn" id="2_couch"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/StreamerChair_v3/Variants/CherryLuxe_StreamerChair_v3_A_Blush_Leather_Gold.tscn" id="3_chair"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/Support_v3/Desk/CherryLuxe_Streamer_Desk_v3_A_Dark_Wood_Cherry_LED.tscn" id="4_desk"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/Support_v3/CoffeeTable/CherryLuxe_Coffee_Table_v3_A_Cream_Marble_Gold.tscn" id="5_coffee"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/Support_v3/SideTable/CherryLuxe_Side_Table_v3_A_Cream_Marble_Gold.tscn" id="6_side"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/Support_v3/Shelf/CherryLuxe_Shelf_Set_v3_A_Cream_Gallery_Gold.tscn" id="7_shelf"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/Support_v3/Storage/CherryLuxe_Accent_Storage_v3_A_Cream_Blush_Sideboard.tscn" id="8_storage"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/Support_v3/FloorLamp/CherryLuxe_Floor_Lamp_v3_A_Cream_Champagne_Warm.tscn" id="9_lamp"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/Support_v3/Rug/CherryLuxe_Rug_v3_A_Blush_Woven.tscn" id="10_rug"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/Props_v3/StreamerSetup/CherryLuxe_Headset_v3_A_Plum_Blush.tscn" id="11_headset"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/Props_v3/StreamerSetup/CherryLuxe_Webcam_v3_A_Plum_Glass.tscn" id="12_webcam"]
+[ext_resource type="PackedScene" path="res://cherry_luxe_rebuild_new_v3/Props_v3/Decor/CherryLuxe_Gramophone_v3_A_Cherry_Champagne.tscn" id="13_gramophone"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild_new_v3/_shared/materials/warm_taupe_wall_v3.tres" id="14_wall"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild_new_v3/_shared/materials/warm_wood_v3.tres" id="15_floor"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild_new_v3/_shared/materials/led_pink_v3.tres" id="16_led"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.018, 0.008, 0.028, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.46, 0.34, 0.58, 1)
+ambient_light_energy = 0.46
+tonemap_mode = 2
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+size = Vector3(7.8, 0.08, 5.8)
+material = ExtResource("15_floor")
+
+[sub_resource type="BoxMesh" id="BackWallMesh"]
+size = Vector3(7.8, 3.1, 0.08)
+material = ExtResource("14_wall")
+
+[sub_resource type="BoxMesh" id="SideWallMesh"]
+size = Vector3(0.08, 3.1, 5.8)
+material = ExtResource("14_wall")
+
+[sub_resource type="BoxMesh" id="LEDMesh"]
+size = Vector3(4.6, 0.025, 0.025)
+material = ExtResource("16_led")
+
+[sub_resource type="LabelSettings" id="TitleSettings"]
+font_size = 36
+font_color = Color(1, 0.9, 0.95, 1)
+outline_size = 12
+outline_color = Color(0.035, 0.01, 0.05, 1)
+
+[node name="CherryLuxe_v3_HeroFit_Showroom" type="Node3D"]
+script = ExtResource("1_capture")
+output_file = "res://cherry_luxe_rebuild_new_v3/_review/screenshots/18_hero_fit_mini_room_luxe.png"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Room" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Room"]
+position = Vector3(0, -0.04, 0)
+mesh = SubResource("FloorMesh")
+
+[node name="BackWall" type="MeshInstance3D" parent="Room"]
+position = Vector3(0, 1.55, 2.86)
+mesh = SubResource("BackWallMesh")
+
+[node name="SideWall" type="MeshInstance3D" parent="Room"]
+position = Vector3(-3.86, 1.55, 0)
+mesh = SubResource("SideWallMesh")
+
+[node name="SignatureLED" type="MeshInstance3D" parent="Room"]
+position = Vector3(0.6, 2.35, 2.78)
+mesh = SubResource("LEDMesh")
+
+[node name="Rug" parent="." instance=ExtResource("10_rug")]
+position = Vector3(-0.4, 0.01, 0.25)
+
+[node name="Couch" parent="." instance=ExtResource("2_couch")]
+position = Vector3(-0.55, 0, 1.65)
+
+[node name="CoffeeTable" parent="." instance=ExtResource("5_coffee")]
+position = Vector3(-0.45, 0, 0.35)
+
+[node name="SideTable" parent="." instance=ExtResource("6_side")]
+position = Vector3(-2.2, 0, 1.35)
+
+[node name="FloorLamp" parent="." instance=ExtResource("9_lamp")]
+position = Vector3(-2.85, 0, 1.45)
+rotation = Vector3(0, 0.5, 0)
+
+[node name="StreamerDesk" parent="." instance=ExtResource("4_desk")]
+position = Vector3(2.35, 0, 1.72)
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="StreamerChair" parent="." instance=ExtResource("3_chair")]
+position = Vector3(2.25, 0, 0.55)
+rotation = Vector3(0, -0.18, 0)
+
+[node name="Headset" parent="." instance=ExtResource("11_headset")]
+position = Vector3(1.9, 0.84, 1.62)
+rotation = Vector3(0, 0.4, -0.35)
+
+[node name="Webcam" parent="." instance=ExtResource("12_webcam")]
+position = Vector3(2.45, 0.9, 1.6)
+
+[node name="Shelf" parent="." instance=ExtResource("7_shelf")]
+position = Vector3(-2.55, 0.82, 2.72)
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="Storage" parent="." instance=ExtResource("8_storage")]
+position = Vector3(2.55, 0, 2.52)
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="Gramophone" parent="." instance=ExtResource("13_gramophone")]
+position = Vector3(2.55, 1.22, 2.28)
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="WarmKey" type="OmniLight3D" parent="."]
+position = Vector3(-1.5, 2.6, -0.5)
+light_color = Color(1, 0.63, 0.4, 1)
+light_energy = 1.3
+omni_range = 7.0
+shadow_enabled = true
+shadow_opacity = 0.25
+
+[node name="LavenderFill" type="OmniLight3D" parent="."]
+position = Vector3(2.8, 2.4, 1.0)
+light_color = Color(0.58, 0.38, 1, 1)
+light_energy = 1.0
+omni_range = 7.0
+
+[node name="PinkBounce" type="OmniLight3D" parent="."]
+position = Vector3(-2.8, 1.4, 0.4)
+light_color = Color(1, 0.18, 0.42, 1)
+light_energy = 0.72
+omni_range = 5.5
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(5.9, 3.15, -7.3)
+rotation = Vector3(-0.17, 2.48, 0)
+current = true
+fov = 43.0
+
+[node name="Title" type="Label3D" parent="."]
+position = Vector3(0, 2.72, 2.72)
+rotation = Vector3(0, 3.141593, 0)
+text = "CHERRY LUXE v3 — HERO FIT"
+label_settings = SubResource("TitleSettings")

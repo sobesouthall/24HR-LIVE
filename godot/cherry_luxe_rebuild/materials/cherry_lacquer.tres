@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "Cherry Luxe Cherry Lacquer"
+albedo_color = Color(0.341914, 0.016807, 0.051269, 1)
+metallic = 0.0
+roughness = 0.27
+clearcoat_enabled = true
+clearcoat = 0.52
+clearcoat_roughness = 0.18

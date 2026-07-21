@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dn6pi3cht55as"
+
+[deps]
+
+files=["res://coastal_teal_rebuild/_review/NORMALIZATION_QA.Godot scene.translation", "res://coastal_teal_rebuild/_review/NORMALIZATION_QA.Units.translation", "res://coastal_teal_rebuild/_review/NORMALIZATION_QA.Up axis.translation", "res://coastal_teal_rebuild/_review/NORMALIZATION_QA.Forward axis.translation", "res://coastal_teal_rebuild/_review/NORMALIZATION_QA.Pivot.translation", "res://coastal_teal_rebuild/_review/NORMALIZATION_QA.Collision.translation", "res://coastal_teal_rebuild/_review/NORMALIZATION_QA.Normalized W × H × D (m).translation", "res://coastal_teal_rebuild/_review/NORMALIZATION_QA.QA status.translation"]
+
+source_file="res://coastal_teal_rebuild/_review/NORMALIZATION_QA.csv"
+dest_files=["res://coastal_teal_rebuild/_review/NORMALIZATION_QA.Godot scene.translation", "res://coastal_teal_rebuild/_review/NORMALIZATION_QA.Units.translation", "res://coastal_teal_rebuild/_review/NORMALIZATION_QA.Up axis.translation", "res://coastal_teal_rebuild/_review/NORMALIZATION_QA.Forward axis.translation", "res://coastal_teal_rebuild/_review/NORMALIZATION_QA.Pivot.translation", "res://coastal_teal_rebuild/_review/NORMALIZATION_QA.Collision.translation", "res://coastal_teal_rebuild/_review/NORMALIZATION_QA.Normalized W × H × D (m).translation", "res://coastal_teal_rebuild/_review/NORMALIZATION_QA.QA status.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

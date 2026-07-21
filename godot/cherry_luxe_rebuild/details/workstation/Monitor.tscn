@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/tech_plastic.tres" id="1_t"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/monitor_wallpaper.tres" id="2_s"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/champagne_gold.tres" id="3_g"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/led_lavender.tres" id="4_e"]
+
+[sub_resource type="BoxMesh" id="Body"]
+size = Vector3(0.62, 0.35, 0.045)
+material = ExtResource("1_t")
+
+[sub_resource type="BoxMesh" id="Screen"]
+size = Vector3(0.58, 0.315, 0.006)
+material = ExtResource("2_s")
+
+[sub_resource type="CylinderMesh" id="Stand"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.12
+material = ExtResource("3_g")
+
+[sub_resource type="BoxShape3D" id="Col"]
+size = Vector3(0.61, 0.45, 0.18)
+
+[node name="Monitor" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.28, 0)
+mesh = SubResource("Body")
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.28, -0.026)
+mesh = SubResource("Screen")
+
+[node name="LavenderBiasLight" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.28, 0.025)
+scale = Vector3(0.92, 0.78, 0.2)
+mesh = SubResource("Screen")
+material_override = ExtResource("4_e")
+
+[node name="Stand" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.075, 0.03)
+mesh = SubResource("Stand")
+
+[node name="Foot" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 0.045)
+scale = Vector3(0.43, 0.12, 2.7)
+mesh = SubResource("Body")
+material_override = ExtResource("3_g")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.225, 0.02)
+shape = SubResource("Col")

@@ -1,0 +1,253 @@
+[gd_scene load_steps=22 format=3]
+
+[sub_resource type="StandardMaterial3D" id="SlabMaterial"]
+resource_name = "Midnight Ocean Teal Door"
+albedo_color = Color(0.035, 0.145, 0.17, 1)
+metallic = 0.05
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="InsetMaterial"]
+resource_name = "Deep Teal Panel Insets"
+albedo_color = Color(0.025, 0.09, 0.12, 1)
+metallic = 0.03
+roughness = 0.76
+
+[sub_resource type="StandardMaterial3D" id="FrameMaterial"]
+resource_name = "Blackened Metal Frame"
+albedo_color = Color(0.018, 0.025, 0.032, 1)
+metallic = 0.5
+roughness = 0.36
+
+[sub_resource type="StandardMaterial3D" id="PanelEdgeMaterial"]
+resource_name = "Ocean Teal Panel Edge"
+albedo_color = Color(0.0, 0.29, 0.31, 1)
+metallic = 0.15
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="WarmMetalMaterial"]
+resource_name = "Warm Brushed Metal"
+albedo_color = Color(0.52, 0.40, 0.25, 1)
+metallic = 0.78
+roughness = 0.27
+
+[sub_resource type="BoxMesh" id="DoorSlabMesh"]
+size = Vector3(1.05, 2.4, 0.055)
+
+[sub_resource type="BoxMesh" id="JambMesh"]
+size = Vector3(0.1, 2.52, 0.16)
+
+[sub_resource type="BoxMesh" id="HeaderMesh"]
+size = Vector3(1.25, 0.1, 0.16)
+
+[sub_resource type="BoxMesh" id="ThresholdMesh"]
+size = Vector3(1.05, 0.025, 0.18)
+
+[sub_resource type="BoxMesh" id="UpperPanelEdgeMesh"]
+size = Vector3(0.39, 0.82, 0.018)
+
+[sub_resource type="BoxMesh" id="UpperPanelInsetMesh"]
+size = Vector3(0.335, 0.755, 0.021)
+
+[sub_resource type="BoxMesh" id="LowerPanelEdgeMesh"]
+size = Vector3(0.39, 0.48, 0.018)
+
+[sub_resource type="BoxMesh" id="LowerPanelInsetMesh"]
+size = Vector3(0.335, 0.415, 0.021)
+
+[sub_resource type="BoxMesh" id="KickPlateMesh"]
+size = Vector3(0.76, 0.065, 0.014)
+
+[sub_resource type="BoxMesh" id="LockPlateMesh"]
+size = Vector3(0.075, 0.24, 0.018)
+
+[sub_resource type="BoxMesh" id="LeverMesh"]
+size = Vector3(0.18, 0.028, 0.03)
+
+[sub_resource type="CylinderMesh" id="HardwareCylinderMesh"]
+top_radius = 0.034
+bottom_radius = 0.034
+height = 0.08
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="HingeMesh"]
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.13
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxShape3D" id="DoorCollisionShape"]
+size = Vector3(1.05, 2.4, 0.06)
+
+[sub_resource type="BoxShape3D" id="JambCollisionShape"]
+size = Vector3(0.1, 2.52, 0.16)
+
+[sub_resource type="BoxShape3D" id="HeaderCollisionShape"]
+size = Vector3(1.25, 0.1, 0.16)
+
+[node name="CoastalTeal_FrontDoor_1m_Right" type="Node3D"]
+metadata/asset_role = "Front door / foyer landmark"
+metadata/overall_assembly_dimensions_m = Vector3(1.25, 2.52, 0.237)
+metadata/frame_dimensions_m = Vector3(1.25, 2.52, 0.18)
+metadata/clear_leaf_dimensions_m = Vector3(1.05, 2.4, 0.055)
+metadata/hinge_side_from_interior = "left"
+metadata/style = "Coastal Teal: midnight slab, ocean-teal panels, blackened frame, warm metal hardware"
+metadata/source_method = "Original procedural reconstruction informed by the proportions and component breakdown of the audited PolyKebap 1 m right-door kit; no Unity source mesh or texture is embedded."
+
+[node name="Frame" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="LeftJamb" type="MeshInstance3D" parent="Frame"]
+position = Vector3(-0.575, 1.26, 0)
+mesh = SubResource("JambMesh")
+material_override = SubResource("FrameMaterial")
+
+[node name="LeftJambCollision" type="CollisionShape3D" parent="Frame"]
+position = Vector3(-0.575, 1.26, 0)
+shape = SubResource("JambCollisionShape")
+
+[node name="RightJamb" type="MeshInstance3D" parent="Frame"]
+position = Vector3(0.575, 1.26, 0)
+mesh = SubResource("JambMesh")
+material_override = SubResource("FrameMaterial")
+
+[node name="RightJambCollision" type="CollisionShape3D" parent="Frame"]
+position = Vector3(0.575, 1.26, 0)
+shape = SubResource("JambCollisionShape")
+
+[node name="Header" type="MeshInstance3D" parent="Frame"]
+position = Vector3(0, 2.47, 0)
+mesh = SubResource("HeaderMesh")
+material_override = SubResource("FrameMaterial")
+
+[node name="HeaderCollision" type="CollisionShape3D" parent="Frame"]
+position = Vector3(0, 2.47, 0)
+shape = SubResource("HeaderCollisionShape")
+
+[node name="Threshold" type="MeshInstance3D" parent="Frame"]
+position = Vector3(0, 0.0125, 0.012)
+mesh = SubResource("ThresholdMesh")
+material_override = SubResource("WarmMetalMaterial")
+
+[node name="DoorLeafPivot" type="Node3D" parent="."]
+position = Vector3(-0.525, 0, 0)
+metadata/animation_axis = "Rotate local Y from 0 toward +1.57 radians for an inward-open preview; validate swing direction in the apartment before enabling."
+
+[node name="DoorBody" type="StaticBody3D" parent="DoorLeafPivot"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="Slab" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody"]
+position = Vector3(0.525, 1.2, 0)
+mesh = SubResource("DoorSlabMesh")
+material_override = SubResource("SlabMaterial")
+
+[node name="Collision" type="CollisionShape3D" parent="DoorLeafPivot/DoorBody"]
+position = Vector3(0.525, 1.2, 0)
+shape = SubResource("DoorCollisionShape")
+
+[node name="Paneling" type="Node3D" parent="DoorLeafPivot/DoorBody"]
+
+[node name="UpperLeftEdge" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Paneling"]
+position = Vector3(0.285, 1.74, 0.039)
+mesh = SubResource("UpperPanelEdgeMesh")
+material_override = SubResource("PanelEdgeMaterial")
+
+[node name="UpperLeftInset" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Paneling"]
+position = Vector3(0.285, 1.74, 0.0505)
+mesh = SubResource("UpperPanelInsetMesh")
+material_override = SubResource("InsetMaterial")
+
+[node name="UpperRightEdge" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Paneling"]
+position = Vector3(0.765, 1.74, 0.039)
+mesh = SubResource("UpperPanelEdgeMesh")
+material_override = SubResource("PanelEdgeMaterial")
+
+[node name="UpperRightInset" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Paneling"]
+position = Vector3(0.765, 1.74, 0.0505)
+mesh = SubResource("UpperPanelInsetMesh")
+material_override = SubResource("InsetMaterial")
+
+[node name="LowerLeftEdge" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Paneling"]
+position = Vector3(0.285, 0.745, 0.039)
+mesh = SubResource("LowerPanelEdgeMesh")
+material_override = SubResource("PanelEdgeMaterial")
+
+[node name="LowerLeftInset" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Paneling"]
+position = Vector3(0.285, 0.745, 0.0505)
+mesh = SubResource("LowerPanelInsetMesh")
+material_override = SubResource("InsetMaterial")
+
+[node name="LowerRightEdge" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Paneling"]
+position = Vector3(0.765, 0.745, 0.039)
+mesh = SubResource("LowerPanelEdgeMesh")
+material_override = SubResource("PanelEdgeMaterial")
+
+[node name="LowerRightInset" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Paneling"]
+position = Vector3(0.765, 0.745, 0.0505)
+mesh = SubResource("LowerPanelInsetMesh")
+material_override = SubResource("InsetMaterial")
+
+[node name="KickPlate" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody"]
+position = Vector3(0.525, 0.135, 0.044)
+mesh = SubResource("KickPlateMesh")
+material_override = SubResource("WarmMetalMaterial")
+
+[node name="Hardware" type="Node3D" parent="DoorLeafPivot/DoorBody"]
+
+[node name="LockPlate" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Hardware"]
+position = Vector3(0.89, 1.08, 0.048)
+mesh = SubResource("LockPlateMesh")
+material_override = SubResource("WarmMetalMaterial")
+
+[node name="HandleSpindle" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Hardware"]
+position = Vector3(0.89, 1.115, 0.099)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("HardwareCylinderMesh")
+material_override = SubResource("WarmMetalMaterial")
+
+[node name="Lever" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Hardware"]
+position = Vector3(0.81, 1.115, 0.142)
+mesh = SubResource("LeverMesh")
+material_override = SubResource("WarmMetalMaterial")
+
+[node name="Deadbolt" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Hardware"]
+position = Vector3(0.89, 1.25, 0.084)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.72, 0.62, 0.72)
+mesh = SubResource("HardwareCylinderMesh")
+material_override = SubResource("WarmMetalMaterial")
+
+[node name="Peephole" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Hardware"]
+position = Vector3(0.525, 1.83, 0.076)
+rotation = Vector3(1.5708, 0, 0)
+scale = Vector3(0.34, 0.28, 0.34)
+mesh = SubResource("HardwareCylinderMesh")
+material_override = SubResource("WarmMetalMaterial")
+
+[node name="Hinges" type="Node3D" parent="DoorLeafPivot/DoorBody"]
+
+[node name="LowerHinge" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Hinges"]
+position = Vector3(0.012, 0.43, 0.006)
+mesh = SubResource("HingeMesh")
+material_override = SubResource("FrameMaterial")
+
+[node name="MiddleHinge" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Hinges"]
+position = Vector3(0.012, 1.2, 0.006)
+mesh = SubResource("HingeMesh")
+material_override = SubResource("FrameMaterial")
+
+[node name="UpperHinge" type="MeshInstance3D" parent="DoorLeafPivot/DoorBody/Hinges"]
+position = Vector3(0.012, 1.97, 0.006)
+mesh = SubResource("HingeMesh")
+material_override = SubResource("FrameMaterial")
+
+[node name="InteractionAnchor" type="Marker3D" parent="DoorLeafPivot"]
+position = Vector3(0.89, 1.1, 0.28)
+metadata/suggested_interaction_id = "door"
+metadata/suggested_prompt = "CHECK FRONT DOOR"
+
+[node name="InteriorCameraTarget" type="Marker3D" parent="."]
+position = Vector3(0, 1.35, 0.08)

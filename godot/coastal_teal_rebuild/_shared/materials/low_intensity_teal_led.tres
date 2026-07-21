@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" load_steps=1 format=3]
+
+[resource]
+resource_name = "Low-Intensity Teal LED"
+shading_mode = 0
+albedo_color = Color(0.000000, 0.530000, 0.540000, 1.000000)
+metallic = 0
+roughness = 0.18
+emission_enabled = true
+emission = Color(0.000000, 0.430000, 0.460000, 1.000000)
+emission_energy_multiplier = 1.45
+texture_filter = 5

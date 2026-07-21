@@ -1,0 +1,92 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://cherry_luxe_rebuild_new_v3/_review/review_capture.gd" id="1_capture"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.090000, 0.085000, 0.080000, 1.000000)
+ambient_light_source = 3
+ambient_light_color = Color(0.900000, 0.870000, 0.820000, 1.000000)
+ambient_light_energy = 0.72
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="FloorMaterial"]
+albedo_color = Color(0.340000, 0.310000, 0.290000, 1.000000)
+metallic = 0.04
+roughness = 0.72
+
+[sub_resource type="PlaneMesh" id="FloorMesh"]
+size = Vector2(24, 20)
+material = SubResource("FloorMaterial")
+
+[sub_resource type="StandardMaterial3D" id="BackdropMaterial"]
+albedo_color = Color(0.720000, 0.680000, 0.630000, 1.000000)
+roughness = 0.84
+
+[sub_resource type="PlaneMesh" id="BackdropMesh"]
+size = Vector2(18, 5)
+material = SubResource("BackdropMaterial")
+
+[sub_resource type="LabelSettings" id="TitleSettings"]
+font_size = 36
+font_color = Color(1, 0.91, 0.95, 1)
+outline_size = 11
+outline_color = Color(0.04, 0.015, 0.06, 1)
+
+[node name="07_armchair_geometry_neutral" type="Node3D"]
+script = ExtResource("1_capture")
+variant_paths = PackedStringArray("res://cherry_luxe_rebuild_new_v3/Armchair_v3/Candidates/CherryLuxe_Armchair_Candidate_A_Plush_Lounge_v3.tscn", "res://cherry_luxe_rebuild_new_v3/Armchair_v3/Candidates/CherryLuxe_Armchair_Candidate_B_Bucket_Swivel_v3.tscn", "res://cherry_luxe_rebuild_new_v3/Armchair_v3/Candidates/CherryLuxe_Armchair_Candidate_C_Wingback_v3.tscn")
+variant_labels = PackedStringArray("A\nPlush Lounge\n92/100", "B\nBucket Swivel\n92/100", "C\nWingback\n89/100")
+output_file = "res://cherry_luxe_rebuild_new_v3/_review/screenshots/07_armchair_geometry_neutral.png"
+spacing = 1.75
+label_height = 1.38
+title_height = 1.78
+title = "Top 3 Armchair Geometry — Neutral Review"
+yaw_degrees = 0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.014, 0)
+mesh = SubResource("FloorMesh")
+
+[node name="Backdrop" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.35, 2.2)
+rotation = Vector3(-1.570796, 0, 0)
+mesh = SubResource("BackdropMesh")
+
+[node name="Key" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.78, -0.62, 0)
+light_color = Color(1.000000, 0.960000, 0.900000, 1.000000)
+light_energy = 1.05
+shadow_enabled = true
+shadow_opacity = 0.38
+
+[node name="Fill" type="OmniLight3D" parent="."]
+position = Vector3(-4.2, 3.6, -1.2)
+light_color = Color(0.780000, 0.860000, 1.000000, 1.000000)
+light_energy = 0.58
+omni_range = 11.0
+
+[node name="Rim" type="OmniLight3D" parent="."]
+position = Vector3(4.5, 2.5, 1.4)
+light_color = Color(1.000000, 0.830000, 0.750000, 1.000000)
+light_energy = 0.42
+omni_range = 10.0
+
+[node name="WarmFill" type="OmniLight3D" parent="."]
+position = Vector3(0, 4.0, -3.0)
+light_color = Color(1, 0.72, 0.5, 1)
+light_energy = 0.3
+omni_range = 12.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+fov = 46.0
+
+[node name="Title" type="Label3D" parent="."]
+position = Vector3(0, 2.2, -0.55)
+rotation = Vector3(0, 3.141593, 0)
+text = "Top 3 Armchair Geometry — Neutral Review"
+label_settings = SubResource("TitleSettings")

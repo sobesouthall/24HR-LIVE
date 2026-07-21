@@ -1,0 +1,42 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/_source_geometry/couch_roll_pillow_v3.glb" id="1_geometry"]
+[ext_resource type="Script" path="res://coastal_teal_rebuild/lounge_anchor/variant_b/variant_b_couch.gd" id="2_script"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/ocean_teal_velvet.tres" id="3_sofa"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/warm_cream_fabric.tres" id="4_pillow"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/lounge_anchor/variant_b/pillow_seafoam_trim.tres" id="5_trim"]
+
+[sub_resource type="BoxShape3D" id="CollisionShape"]
+size = Vector3(2.94, 0.76, 1.0)
+
+[node name="CoastalTeal_Lounge_Variant_B_RollPillow" type="Node3D"]
+script = ExtResource("2_script")
+sofa_material = ExtResource("3_sofa")
+pillow_material = ExtResource("4_pillow")
+pillow_trim_material = ExtResource("5_trim")
+metadata/_edit_group_ = true
+metadata/source_geometry = "res://coastal_teal_rebuild/_source_geometry/couch_roll_pillow_v3.glb"
+metadata/source_variant = "Leather Sofa pack LOD0 / roll-pillow alternate"
+metadata/base_dimensions_m = Vector3(2.35, 0.7848, 0.9302)
+metadata/final_dimensions_m = Vector3(2.98, 0.84, 1.06)
+metadata/pillow_curation = "Three evenly spaced pillows; one shared warm-cream linen treatment; seafoam silhouette piping"
+metadata/units = "meters"
+metadata/up_axis = "+Y"
+metadata/forward_axis = "-Z"
+
+[node name="Visuals" parent="." instance=ExtResource("1_geometry")]
+rotation = Vector3(0, 3.141592653589793, 0)
+scale = Vector3(1.268085, 1.07038, 1.139484)
+
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.38, 0)
+shape = SubResource("CollisionShape")
+
+[node name="InteractionProxy" type="Marker3D" parent="."]
+position = Vector3(0, 0.92, -0.75)
+metadata/recommended_radius_m = 1.4
+metadata/prompt_anchor = "front-center"

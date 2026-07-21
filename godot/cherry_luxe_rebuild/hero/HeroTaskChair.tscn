@@ -1,0 +1,167 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/hero_velvet_blush.tres" id="1_velvet"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/hero_champagne_gold.tres" id="2_gold"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/tech_plastic.tres" id="3_tech"]
+[ext_resource type="Script" path="res://cherry_luxe_rebuild/hero/rounded_box.gd" id="4_round"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/reference_cream_fabric.tres" id="5_woven"]
+
+[sub_resource type="BoxMesh" id="Seat"]
+size = Vector3(0.58, 0.15, 0.5)
+material = ExtResource("1_velvet")
+
+[sub_resource type="BoxMesh" id="Back"]
+size = Vector3(0.5, 0.56, 0.12)
+material = ExtResource("1_velvet")
+
+[sub_resource type="BoxMesh" id="SeatShell"]
+size = Vector3(0.64, 0.09, 0.55)
+material = ExtResource("3_tech")
+
+[sub_resource type="BoxMesh" id="BackShell"]
+size = Vector3(0.56, 0.62, 0.07)
+material = ExtResource("2_gold")
+
+[sub_resource type="BoxMesh" id="ArmSupport"]
+size = Vector3(0.035, 0.28, 0.035)
+material = ExtResource("2_gold")
+
+[sub_resource type="BoxMesh" id="ArmPad"]
+size = Vector3(0.08, 0.055, 0.3)
+material = ExtResource("3_tech")
+
+[sub_resource type="CylinderMesh" id="Post"]
+top_radius = 0.028
+bottom_radius = 0.04
+height = 0.34
+radial_segments = 14
+material = ExtResource("2_gold")
+
+[sub_resource type="CylinderMesh" id="Spoke"]
+top_radius = 0.012
+bottom_radius = 0.019
+height = 0.38
+radial_segments = 10
+material = ExtResource("2_gold")
+
+[sub_resource type="TorusMesh" id="Wheel"]
+inner_radius = 0.025
+outer_radius = 0.04
+rings = 12
+ring_segments = 6
+material = ExtResource("3_tech")
+
+[sub_resource type="BoxShape3D" id="SeatCol"]
+size = Vector3(0.62, 0.2, 0.52)
+
+[sub_resource type="BoxShape3D" id="BackCol"]
+size = Vector3(0.5, 0.6, 0.18)
+
+[node name="HeroTaskChair" type="Node3D"]
+
+[node name="Seat" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.52, -0.02)
+script = ExtResource("4_round")
+box_size = Vector3(0.58, 0.15, 0.5)
+corner_radius = 0.055
+material_override = ExtResource("5_woven")
+
+[node name="SeatShell" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.43, 0)
+mesh = SubResource("SeatShell")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.86, 0.24)
+rotation = Vector3(-0.13, 0, 0)
+script = ExtResource("4_round")
+box_size = Vector3(0.5, 0.56, 0.12)
+corner_radius = 0.045
+material_override = ExtResource("5_woven")
+
+[node name="BackShell" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.86, 0.31)
+rotation = Vector3(-0.13, 0, 0)
+mesh = SubResource("BackShell")
+
+[node name="ArmSupportL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.31, 0.65, 0)
+mesh = SubResource("ArmSupport")
+
+[node name="ArmSupportR" type="MeshInstance3D" parent="."]
+position = Vector3(0.31, 0.65, 0)
+mesh = SubResource("ArmSupport")
+
+[node name="ArmPadL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.31, 0.79, -0.02)
+mesh = SubResource("ArmPad")
+
+[node name="ArmPadR" type="MeshInstance3D" parent="."]
+position = Vector3(0.31, 0.79, -0.02)
+mesh = SubResource("ArmPad")
+
+[node name="Headrest" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.13, 0.205)
+rotation = Vector3(-0.13, 0, 0)
+script = ExtResource("4_round")
+box_size = Vector3(0.32, 0.12, 0.14)
+corner_radius = 0.045
+material_override = ExtResource("1_velvet")
+
+[node name="LumbarCushion" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.76, 0.15)
+rotation = Vector3(-0.08, 0, 0)
+script = ExtResource("4_round")
+box_size = Vector3(0.36, 0.19, 0.11)
+corner_radius = 0.045
+material_override = ExtResource("1_velvet")
+
+[node name="CenterPost" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.27, 0)
+mesh = SubResource("Post")
+
+[node name="SpokeA" type="MeshInstance3D" parent="."]
+position = Vector3(0.15, 0.095, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Spoke")
+
+[node name="SpokeB" type="MeshInstance3D" parent="."]
+position = Vector3(-0.15, 0.095, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Spoke")
+
+[node name="SpokeC" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.095, 0.15)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("Spoke")
+
+[node name="SpokeD" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.095, -0.15)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("Spoke")
+
+[node name="WheelFL" type="MeshInstance3D" parent="."]
+position = Vector3(0.33, 0.045, 0)
+rotation = Vector3(0, 1.5708, 0)
+mesh = SubResource("Wheel")
+
+[node name="WheelFR" type="MeshInstance3D" parent="."]
+position = Vector3(-0.33, 0.045, 0)
+rotation = Vector3(0, 1.5708, 0)
+mesh = SubResource("Wheel")
+
+[node name="WheelB" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.045, 0.33)
+mesh = SubResource("Wheel")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="Seat" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("SeatCol")
+
+[node name="Back" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.81, 0.23)
+rotation = Vector3(-0.13, 0, 0)
+shape = SubResource("BackCol")

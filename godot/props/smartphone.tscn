@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/converted/smartphone/Model/Phone.fbx" id="1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_phone"]
+size = Vector3(0.08, 0.015, 0.16)
+
+[node name="Smartphone" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape_phone")

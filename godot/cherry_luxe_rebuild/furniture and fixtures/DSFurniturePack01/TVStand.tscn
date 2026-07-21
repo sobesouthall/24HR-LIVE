@@ -1,0 +1,52 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/cream_lacquer.tres" id="1_c"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/cherry_lacquer.tres" id="2_r"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/champagne_gold.tres" id="3_g"]
+
+[sub_resource type="BoxMesh" id="Case"]
+size = Vector3(1.5, 0.48, 0.42)
+material = ExtResource("1_c")
+
+[sub_resource type="BoxMesh" id="Drawer"]
+size = Vector3(0.68, 0.18, 0.012)
+material = ExtResource("2_r")
+
+[sub_resource type="CylinderMesh" id="Foot"]
+top_radius = 0.025
+bottom_radius = 0.03
+height = 0.1
+material = ExtResource("3_g")
+
+[sub_resource type="BoxShape3D" id="Col"]
+size = Vector3(1.48, 0.56, 0.4)
+
+[node name="TVStand" type="Node3D"]
+
+[node name="Case" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.34, 0)
+mesh = SubResource("Case")
+
+[node name="DrawerLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.37, 0.35, -0.216)
+mesh = SubResource("Drawer")
+
+[node name="DrawerRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.37, 0.35, -0.216)
+mesh = SubResource("Drawer")
+
+[node name="FootL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.58, 0.05, 0)
+mesh = SubResource("Foot")
+
+[node name="FootR" type="MeshInstance3D" parent="."]
+position = Vector3(0.58, 0.05, 0)
+mesh = SubResource("Foot")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.29, 0)
+shape = SubResource("Col")

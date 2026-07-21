@@ -1,0 +1,29 @@
+COASTAL TEAL REBUILD — FINAL VALIDATION
+Date: 2026-07-20
+Status: PASS
+
+Godot 4.7 validation result:
+- 128 resources loaded successfully
+- 56 scenes instantiated successfully
+- Pivots and orientation verified
+- Collision setup verified
+- Material overrides verified
+- 24 reusable Coastal Teal materials present
+- 33 normalized source geometry exports present
+- 10 review screenshots captured at 1280 x 720
+
+Selected hero treatments:
+- Couch: P3D Modular Sofa — Ocean Lounge
+- Streamer chair: Low-Poly Home Set Gamer Chair — Teal Circuit
+- Accent chair: Bucket Swivel — Harbor Velvet
+- Streamer desk: Artek Table 97 — Walnut + Black + Cyan
+
+Source conversion notes:
+- High-density P3D couch and bed geometry was normalized and reduced for runtime use.
+- The Study Lights task lamp was decimated before export.
+- Unity smoothness/DirectX-normal source workflows were translated to Godot roughness/normal conventions where applicable.
+- Weak or muddy source color maps were omitted when they reduced palette readability; useful normal and roughness detail was retained.
+- The rug uses the clean OBJ geometry route and preserved Carpet012 surface maps.
+
+Validation command:
+Godot --headless --path godot --script res://coastal_teal_rebuild/_review/validate_coastal_teal.gd

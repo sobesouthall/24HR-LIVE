@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://cherry_luxe_rebuild_all_v2/furniture and fixtures/_shared/scripts/cherry_luxe_furniture.gd" id="1_builder"]
+
+[node name="CherryLuxe_Streamer_Desk_v2_C_Plum_Lacquer_Acrylic" type="Node3D"]
+script = ExtResource("1_builder")
+item_type = "desk"
+variant = 3
+source_basis = "DSFurniturePack01/DS Furniture Pack 01/FBX/Table.fbx; GamingRoomFurniture workstation layout reference"
+normalized_size = Vector3(1.78, 0.79, 0.72)
+selected_variant = false
+texel_density_px_per_m = 512

@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource path="res://scripts/main.gd" type="Script" id="1_main"]
+[ext_resource path="res://cinematic_camera/cinematic_camera_controller.gd" type="Script" id="2_cinematic"]
+[ext_resource path="res://cinematic_camera/camera_path.gd" type="Script" id="3_path"]
+[ext_resource path="res://cinematic_camera/camera_path_point.gd" type="Script" id="4_point"]
+[ext_resource path="res://cinematic_camera/trailer_camera_paths.tscn" type="PackedScene" id="5_trailer_paths"]
+[ext_resource path="res://cinematic_camera/gameplay_recording_director.gd" type="Script" id="6_gameplay_recording"]
+[ext_resource path="res://cinematic_camera/cinematic_gameplay_sequences.tscn" type="PackedScene" id="7_cinematic_gameplay"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="ApartmentTrailerPath" type="Path3D" parent="."]
+script = ExtResource("3_path")
+curve_tension = 0.68
+bake_interval = 0.05
+
+[node name="StreamCornerReveal" type="Marker3D" parent="ApartmentTrailerPath"]
+position = Vector3(-1.9, 1.8, 3.25)
+script = ExtResource("4_point")
+tangent_weight = 0.72
+
+[node name="LoungeWide" type="Marker3D" parent="ApartmentTrailerPath"]
+position = Vector3(-3.8, 2.05, 0.65)
+script = ExtResource("4_point")
+tangent_weight = 0.62
+
+[node name="LoungeHero" type="Marker3D" parent="ApartmentTrailerPath"]
+position = Vector3(0.0, 1.55, 1.65)
+script = ExtResource("4_point")
+tangent_weight = 0.62
+
+[node name="KitchenReveal" type="Marker3D" parent="ApartmentTrailerPath"]
+position = Vector3(4.7, 1.85, 0.35)
+script = ExtResource("4_point")
+tangent_weight = 0.72
+
+[node name="CinematicCameraController" type="Node3D" parent="."]
+script = ExtResource("2_cinematic")
+camera_path_path = NodePath("../ApartmentTrailerPath")
+look_target_position = Vector3(0.0, 1.1, -0.65)
+movement_speed = 0.58
+speed_multiplier = 1.0
+ease_in = 0.94
+ease_out = 0.94
+camera_blend_time = 1.8
+rotation_smoothing = 4.2
+field_of_view = 46.0
+depth_of_field_enabled = true
+depth_of_field_amount = 0.1
+depth_of_field_range = 2.8
+sway_position_amount = 0.009
+sway_rotation_degrees = 0.12
+sway_frequency = 0.18
+
+[node name="TrailerCameraPaths" parent="." instance=ExtResource("5_trailer_paths")]
+
+[node name="GameplayRecordingDirector" type="Node" parent="."]
+script = ExtResource("6_gameplay_recording")
+
+[node name="CinematicGameplaySequences" parent="." instance=ExtResource("7_cinematic_gameplay")]

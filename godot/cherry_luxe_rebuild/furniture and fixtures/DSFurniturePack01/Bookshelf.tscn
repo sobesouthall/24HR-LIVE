@@ -1,0 +1,64 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/cream_lacquer.tres" id="1_c"]
+[ext_resource type="Material" path="res://cherry_luxe_rebuild/materials/champagne_gold.tres" id="2_g"]
+
+[sub_resource type="BoxMesh" id="Side"]
+size = Vector3(0.06, 1.86, 0.34)
+material = ExtResource("1_c")
+
+[sub_resource type="BoxMesh" id="Shelf"]
+size = Vector3(0.92, 0.055, 0.34)
+material = ExtResource("1_c")
+
+[sub_resource type="CylinderMesh" id="Rail"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.76
+material = ExtResource("2_g")
+
+[sub_resource type="BoxShape3D" id="Col"]
+size = Vector3(0.9, 1.84, 0.32)
+
+[node name="Bookshelf" type="Node3D"]
+
+[node name="SideL" type="MeshInstance3D" parent="."]
+position = Vector3(-0.43, 0.93, 0)
+mesh = SubResource("Side")
+
+[node name="SideR" type="MeshInstance3D" parent="."]
+position = Vector3(0.43, 0.93, 0)
+mesh = SubResource("Side")
+
+[node name="Shelf0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.03, 0)
+mesh = SubResource("Shelf")
+
+[node name="Shelf1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.47, 0)
+mesh = SubResource("Shelf")
+
+[node name="Shelf2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.93, 0)
+mesh = SubResource("Shelf")
+
+[node name="Shelf3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.39, 0)
+mesh = SubResource("Shelf")
+
+[node name="Shelf4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.83, 0)
+mesh = SubResource("Shelf")
+
+[node name="GoldRail" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.72, -0.17)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Rail")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+
+[node name="Shape" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.93, 0)
+shape = SubResource("Col")

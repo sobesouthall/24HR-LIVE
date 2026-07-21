@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_new_v3/_shared/textures/linen_basecolor.jpg" id="albedo_tex"]
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_new_v3/_shared/textures/linen_roughness.jpg" id="rough_tex"]
+[ext_resource type="Texture2D" path="res://cherry_luxe_rebuild_new_v3/_shared/textures/linen_normal.jpg" id="normal_tex"]
+
+[resource]
+resource_name = "Cherry Luxe v3 Cream Linen"
+albedo_color = Color(1.000000, 0.930000, 0.840000, 1.000000)
+albedo_texture = ExtResource("albedo_tex")
+metallic = 0
+roughness = 0.78
+roughness_texture = ExtResource("rough_tex")
+normal_enabled = true
+normal_scale = 0.2
+normal_texture = ExtResource("normal_tex")
+uv1_scale = Vector3(5.2, 5.2, 5.2)
+uv1_triplanar = true
+texture_filter = 5

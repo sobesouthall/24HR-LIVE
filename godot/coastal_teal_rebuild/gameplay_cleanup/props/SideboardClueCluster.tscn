@@ -1,0 +1,67 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/gameplay_cleanup/props/OpenClueBook.tscn" id="1_book"]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/gameplay_cleanup/props/KeyTray.tscn" id="2_tray"]
+
+[sub_resource type="StandardMaterial3D" id="CandleGlassMaterial"]
+albedo_color = Color(0.72, 0.88, 0.87, 0.54)
+roughness = 0.22
+transparency = 1
+
+[sub_resource type="StandardMaterial3D" id="CandleWaxMaterial"]
+albedo_color = Color(0.957, 0.937, 0.902, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="WickMaterial"]
+albedo_color = Color(0.05, 0.035, 0.025, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="GlassMesh"]
+material = SubResource("CandleGlassMaterial")
+top_radius = 0.041
+bottom_radius = 0.044
+height = 0.083
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="WaxMesh"]
+material = SubResource("CandleWaxMaterial")
+top_radius = 0.034
+bottom_radius = 0.034
+height = 0.072
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="WickMesh"]
+material = SubResource("WickMaterial")
+top_radius = 0.002
+bottom_radius = 0.002
+height = 0.018
+radial_segments = 6
+
+[node name="SideboardClueCluster" type="Node3D"]
+metadata/source = "Procedural Coastal Teal cluster; audited Unity props were proportion references only."
+metadata/semantic_role = "intentional sideboard drop-zone and investigation clue cluster"
+metadata/dimensions_m = "1.02 W x 0.10 H x 0.42 D"
+metadata/prop_count = 4
+
+[node name="OpenClueBook" parent="." instance=ExtResource("1_book")]
+position = Vector3(-0.25, 0, 0.01)
+rotation = Vector3(0, 0.12, 0)
+
+[node name="KeyTray" parent="." instance=ExtResource("2_tray")]
+position = Vector3(0.27, 0, -0.025)
+rotation = Vector3(0, -0.08, 0)
+
+[node name="Candle" type="Node3D" parent="."]
+position = Vector3(0.45, 0, 0.13)
+
+[node name="Glass" type="MeshInstance3D" parent="Candle"]
+position = Vector3(0, 0.0415, 0)
+mesh = SubResource("GlassMesh")
+
+[node name="Wax" type="MeshInstance3D" parent="Candle"]
+position = Vector3(0, 0.037, 0)
+mesh = SubResource("WaxMesh")
+
+[node name="Wick" type="MeshInstance3D" parent="Candle"]
+position = Vector3(0, 0.081, 0)
+mesh = SubResource("WickMesh")

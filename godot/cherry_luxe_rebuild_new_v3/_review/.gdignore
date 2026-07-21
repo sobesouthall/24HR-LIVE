@@ -1,0 +1,2 @@
+# Legacy audit CSVs are documentation only. Ignoring this folder prevents Godot
+# from treating slash-bearing column names as translation output paths.

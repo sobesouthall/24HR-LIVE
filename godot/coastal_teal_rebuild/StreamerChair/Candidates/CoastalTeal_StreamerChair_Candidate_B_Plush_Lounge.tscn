@@ -1,0 +1,34 @@
+[gd_scene load_steps=8 format=3]
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/_source_geometry/streamer_lounge_v3.glb" id="1_geometry"]
+[ext_resource type="Script" path="res://coastal_teal_rebuild/_shared/scripts/restyle_geometry.gd" id="2_script"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/ocean_teal_velvet.tres" id="3_mat"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/warm_cream_fabric.tres" id="4_mat"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/deep_teal_woven.tres" id="5_mat"]
+[ext_resource type="Material" path="res://coastal_teal_rebuild/_shared/materials/blackened_metal.tres" id="6_mat"]
+[sub_resource type="BoxShape3D" id="CollisionShape"]
+size = Vector3(0.8802, 1.12, 1.1224)
+[node name="CoastalTeal_StreamerChair_Candidate_B_Plush_Lounge" type="Node3D"]
+script = ExtResource("2_script")
+item_type = "Streamer Chair"
+source_basis = "Extracted plush recliner/lounge chair — seven separate meshes"
+normalized_size = Vector3(0.8802, 1.12, 1.1224)
+selected_variant = false
+texel_density_px_per_m = 512
+primary_material = ExtResource("3_mat")
+secondary_material = ExtResource("4_mat")
+accent_material = ExtResource("5_mat")
+metal_material = ExtResource("6_mat")
+secondary_patterns = PackedStringArray("cube.003", "plane")
+accent_patterns = PackedStringArray("cube.004")
+metal_patterns = PackedStringArray("cube.005")
+emissive_patterns = PackedStringArray()
+glass_patterns = PackedStringArray()
+[node name="Visuals" parent="." instance=ExtResource("1_geometry")]
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 3.141592653589793, 0)
+[node name="Collision" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 1
+[node name="Shape" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.56, 0)
+shape = SubResource("CollisionShape")

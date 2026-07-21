@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://coastal_teal_rebuild/Decor/Scenes/BookStack_5.tscn" id="1_books"]
+[ext_resource type="ArrayMesh" path="res://coastal_teal_rebuild/Decor/SourceModels/cup_of_coffee.obj" id="2_cup"]
+
+[node name="CoffeeTableClutterCluster" type="Node3D"]
+metadata/visible_book_count = 5
+metadata/prop_count = 2
+
+[node name="LoreBookStack" parent="." instance=ExtResource("1_books")]
+position = Vector3(-0.17, 0, -0.03)
+rotation = Vector3(0, -0.174533, 0)
+
+[node name="LateNightCoffee" type="MeshInstance3D" parent="."]
+position = Vector3(0.16, 0, 0.06)
+rotation = Vector3(0, 0.418879, 0)
+scale = Vector3(0.34, 0.34, 0.34)
+mesh = ExtResource("2_cup")
