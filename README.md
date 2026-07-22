@@ -2,9 +2,15 @@
 
 A playable Godot 4.7 first-person streamer-survival prototype set inside a dark Coastal Teal creator loft.
 
-## Play
+## Download the Windows playtest
 
-Double-click `PLAY_GODOT_24HR_LIVE.bat`.
+Open the repository's **Releases** page and download `24HR-LIVE-v0.1.0-build-week-windows-x86_64.zip`. Extract the entire ZIP, then run `24HR LIVE.exe`.
+
+The standalone playtest does not require Godot, an OpenAI key, a backend, or an internet connection. See [PLAYTEST.md](PLAYTEST.md) for controls, troubleshooting, and feedback guidance.
+
+## Local development
+
+With the repository's local Godot 4.7 tooling installed, double-click `PLAY_GODOT_24HR_LIVE.bat`. You can also open `godot/project.godot` in Godot 4.7.
 
 On the intro screen, click **GO LIVE**. Then:
 
@@ -15,8 +21,6 @@ On the intro screen, click **GO LIVE**. Then:
 - `Esc` — release the mouse
 - `1` / `2` — answer timed stream events
 - `Space` — lock in minigame timing
-
-The project can also be opened directly from `godot/project.godot`.
 
 ## Goal
 
