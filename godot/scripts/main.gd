@@ -42,7 +42,6 @@ const AUDIENCE_CONTENT_SETTINGS := {
 	"horror": "off",
 }
 
-const FONT_DISPLAY_SOURCE := preload("res://assets/ui/fonts/SpicedRumSupernova.ttf")
 const FONT_UI_SOURCE := preload("res://assets/ui/fonts/InterVariable.ttf")
 const FONT_ACCENT_SOURCE := preload("res://assets/ui/fonts/GrandstanderVariable.ttf")
 
@@ -1397,8 +1396,12 @@ func _build_player() -> void:
 
 
 func _build_ui_fonts() -> void:
+	var display_font_source: Font = FONT_ACCENT_SOURCE
+	var licensed_display_font_path := "res://assets/ui/fonts/SpicedRumSupernova.ttf"
+	if ResourceLoader.exists(licensed_display_font_path):
+		display_font_source = load(licensed_display_font_path) as Font
 	font_display = FontVariation.new()
-	font_display.base_font = FONT_DISPLAY_SOURCE
+	font_display.base_font = display_font_source
 	font_display.spacing_glyph = 1
 	font_ui_regular = _font_variant(FONT_UI_SOURCE, 430.0, 16.0)
 	font_ui_medium = _font_variant(FONT_UI_SOURCE, 540.0, 16.0)

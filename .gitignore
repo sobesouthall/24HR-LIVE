@@ -32,7 +32,10 @@ audit/visual_evidence/
 
 # Third-party source packs are intentionally not redistributed
 assets/third_party/
-assets/
+/assets/
+/godot/assets/converted/
+/godot/assets/ui/fonts/SpicedRumSupernova.ttf
+/godot/assets/ui/fonts/SpicedRumSupernova.ttf.import
 
 # Generated/exported media
 public/media/
@@ -42,6 +45,11 @@ godot/trailer_exports/*.png
 godot/polish/**/screenshots/
 godot/cinematic_staging_exports/
 godot/gameplay_recording_exports/
+
+# Local standalone release output
+/dist/
+/24HR-LIVE-Windows.zip
+/24HR-LIVE-v*-windows-x86_64.zip
 
 # Local test/runtime output
 *.log
